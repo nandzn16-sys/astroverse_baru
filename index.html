@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ASTROVERSE - Jelajahi Galaksi</title>
 <style>
+  .solar{position:relative;width:280px;height:280px;margin:20px auto}
+.sun{position:absolute;top:50%;left:50%;width:70px;height:70px;margin:-35px;background:radial-gradient(circle,#fff59d,#ff9800);border-radius:50%;box-shadow:0 0 40px 15px #ff9800;animation:pulse 2s infinite}
+.orbit{position:absolute;top:50%;left:50%;border:1px dashed rgba(255,255,255,.3);border-radius:50%;animation:spin 10s linear infinite}
+.o1{width:140px;height:140px;margin:-70px}
+.o2{width:210px;height:210px;margin:-105px;animation-duration:18s}
+.planet{position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%}
+.p1{background:#ff6b6b}
+.p2{background:#4ecdc4;width:22px;height:22px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.1)}}
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#050014;color:white}
 .hero{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
@@ -30,6 +40,11 @@ th{background:#7c3aed}
 <div class="hero">
 <div style="font-size:70px">🌌</div>
 <h1>ASTROVERSE</h1>
+  <div class="solar">
+  <div class="sun"></div>
+  <div class="orbit o1"><div class="planet p1"></div></div>
+  <div class="orbit o2"><div class="planet p2"></div></div>
+  </div>
 <p>Selamat datang di galaksi buatan lu sendiri. Jelajahi sejarah bintang, galaksi, nama bintang, dan uji otak lu di Quiz Astronomi!</p>
 <a href="#planet"><button class="btn">🪐 Planet</button></a>
 <a href="#sejarah"><button class="btn">⭐ Sejarah Bintang</button></a>
