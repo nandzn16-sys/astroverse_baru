@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3 Ruang - Tata Surya</title>
+<title>2 Ruang - Asal Usul Tata Surya + Voyager & Oppy</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
 body{
@@ -18,11 +18,10 @@ body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,0.65);z-ind
 h1{text-align:center;font-size:27px;line-height:1.2;text-shadow:0 0 15px #a855f7}
 h1 span{color:#facc15}
 .sub{text-align:center;color:#ddd6fe;margin:10px 0 18px;font-size:14px}
-.menu{display:flex;gap:8px;max-width:700px;margin:0 auto 20px}
-.menu button{flex:1;padding:14px 5px;border:none;border-radius:16px;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 5px 20px rgba(0,0,0,0.5)}
+.menu{display:flex;gap:10px;max-width:700px;margin:0 auto 20px}
+.menu button{flex:1;padding:16px 8px;border:none;border-radius:16px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 5px 20px rgba(0,0,0,0.5)}
 .btn-planet{background:linear-gradient(135deg,#6366f1,#06b6d4);color:white}
 .btn-bintang{background:linear-gradient(135deg,#f59e0b,#ef4444);color:white}
-.btn-voyager{background:linear-gradient(135deg,#10b981,#0ea5e9);color:white}
 .btn-aktif{outline:3px solid #fff;transform:scale(1.03)}
 .judul-ruang{text-align:center;background:rgba(255,255,255,0.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.3);padding:14px;border-radius:14px;max-width:700px;margin:0 auto 15px}
 .judul-ruang h2{font-size:19px}
@@ -32,72 +31,70 @@ h1 span{color:#facc15}
 .card h3{color:#facc15;margin-bottom:6px;font-size:18px}
 .card p{font-size:14px;line-height:1.65;color:#e5e7eb}
 .card b{color:#fde68a}
+.card.oppy{border-color:#ef4444}
+.card.voyager{border-color:#facc15}
 .tahun{background:#facc15;color:black;display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:900;margin-bottom:8px}
+.tahun.merah{background:#ef4444;color:white}
 .hidden{display:none}
 .footer{text-align:center;font-size:12px;color:#c4b5fd;margin:20px 0}
 </style>
 </head>
 <body>
 
-<h1>🌌 3 RUANG ASAL USUL<br><span>TATA SURYA KITA</span></h1>
-<p class="sub">Pilih ruangnya, jangan nyasar ya 🗿</p>
+<h1>🌌 2 RUANG ASAL USUL<br><span>TATA SURYA KITA</span></h1>
+<p class="sub">Ruang 1 Planet + Oppy | Ruang 2 Bintang + Voyager 🗿</p>
 
 <div class="menu">
-<button id="tbPlanet" class="btn-planet btn-aktif" onclick="bukaRuang('planet')">🪐 RUANG 1<br>PLANET</button>
-<button id="tbBintang" class="btn-bintang" onclick="bukaRuang('bintang')">☀️ RUANG 2<br>BINTANG</button>
-<button id="tbVoyager" class="btn-voyager" onclick="bukaRuang('voyager')">🛰️ RUANG 3<br>VOYAGER & OPPY</button>
+<button id="tbPlanet" class="btn-planet btn-aktif" onclick="bukaRuang('planet')">🪐 RUANG 1<br>ASAL USUL PLANET</button>
+<button id="tbBintang" class="btn-bintang" onclick="bukaRuang('bintang')">☀️ RUANG 2<br>ASAL USUL BINTANG</button>
 </div>
 
 <!-- ================= RUANG 1: PLANET ================= -->
 <div id="ruangPlanet">
-<div class="judul-ruang"><h2>🪐 RUANG 1 - SEJARAH ASAL USUL PLANET</h2><p>Gimana sih 8 planet di Tata Surya kita bisa tercipta?</p></div>
+<div class="judul-ruang"><h2>🪐 RUANG 1 - SEJARAH ASAL USUL PLANET</h2><p>Gimana 8 planet tercipta + Robot Oppy yang berjuang di Mars</p></div>
 
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Mercury_in_color_-_Prockter07_centered.jpg"><span class="tahun">PLANET 1</span><h3>☿️ Merkurius</h3><p><b>Asal Usul:</b> Terbentuk paling dekat Matahari, 4,6 Miliar tahun lalu dari debu besi & batu. Karena panas banget, gasnya kabur semua. Dulu pernah ditabrak benda gede sampai kulitnya hilang, sisanya inti besi raksasa. Makanya kecil tapi padat banget.</p></div>
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Mercury_in_color_-_Prockter07_centered.jpg"><span class="tahun">PLANET 1</span><h3>☿️ Merkurius</h3><p><b>Asal Usul:</b> Terbentuk paling dekat Matahari, 4,6 Miliar tahun lalu dari debu besi & batu. Panas banget, gasnya kabur semua. Dulu pernah ditabrak benda gede sampai kulitnya hilang, sisanya inti besi raksasa. Makanya kecil tapi padat banget.</p></div>
 
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg"><span class="tahun">PLANET 2</span><h3>♀️ Venus</h3><p><b>Asal Usul:</b> Dulu mirip banget sama Bumi, ada lautan. Tapi karena efek rumah kaca kebablasan, airnya menguap semua, jadi planet terpanas 464°C. Atmosfernya tebal banget isinya CO2.</p></div>
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg"><span class="tahun">PLANET 2</span><h3>♀️ Venus</h3><p><b>Asal Usul:</b> Dulu mirip banget sama Bumi, ada lautan. Tapi efek rumah kaca kebablasan, airnya menguap semua, jadi planet terpanas 464°C. Atmosfernya tebal banget isinya CO2.</p></div>
 
 <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg"><span class="tahun">PLANET 3</span><h3>🌍 Bumi - Rumah Kita</h3><p><b>Asal Usul:</b> Jaraknya PAS dari Matahari, di Zona Layak Huni. Awalnya bola api panas, lalu mendingin. Asteroid bawa air jadi lautan. Dulu ditabrak planet Theia, serpihannya jadi Bulan. Satu-satunya planet yang ada kehidupan.</p></div>
 
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg"><span class="tahun">PLANET 4</span><h3>🔴 Mars</h3><p><b>Asal Usul:</b> Dulu ada sungai & danau kayak Bumi. Tapi intinya mendingin, medan magnetnya hilang, atmosfernya kabur ke luar angkasa. Airnya beku di bawah tanah. Punya gunung tertinggi di Tata Surya: Olympus Mons 21 km.</p>
-<p style="margin-top:8px;color:#fde68a"><b>👇 Robot Oppy ada di planet ini! Cek di RUANG 3</b></p></div>
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg"><span class="tahun">PLANET 4</span><h3>🔴 Mars</h3><p><b>Asal Usul:</b> Dulu ada sungai & danau kayak Bumi. Tapi intinya mendingin, medan magnetnya hilang, atmosfernya kabur. Airnya beku di bawah tanah. Punya gunung tertinggi di Tata Surya: Olympus Mons setinggi 21 km.</p></div>
+
+<!-- ===== BARU: ROBOT OPPY DI MARS ===== -->
+<div class="card oppy"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Opportunity_rover_artist_concept.jpg"><span class="tahun merah">BONUS - ROBOT DI MARS</span><h3>🤖 Oppy - Robot Paling Setia di Mars</h3><p><b>Nama Asli:</b> Opportunity Rover, NASA.</p><p><b>Sejarah:</b> Mendarat di Mars tanggal <b>25 Januari 2004</b>. Misinya cuma ditarget 90 hari doang! Tapi Oppy malah bertahan <b>15 TAHUN</b>, jalan 45 km, ngirim 217.000 foto Mars.</p><p>Oppy nemuin bukti kalo Mars dulu pernah ada air cair, yang bikin ilmuwan yakin Mars dulu bisa ditinggali.</p><p><b>Akhirnya:</b> Tahun 2018, Mars kena badai debu raksasa yang nutupin Matahari berbulan-bulan. Panel surya Oppy gak bisa ngecas. Pesan terakhirnya yang bikin NASA nangis: <b>"Baterai ku lemah dan mulai gelap."</b> 🥺</p><p>10 Juni 2018 Oppy resmi dinyatakan mati. NASA bilang: "Oppy, kamu tugasmu sudah selesai, istirahatlah."</p></div>
 
 <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg"><span class="tahun">PLANET 5</span><h3>🟠 Jupiter - Raksasa Gas</h3><p><b>Asal Usul:</b> Lahir paling duluan & paling gede, 1300x Bumi. Karena jauh dari Matahari, dingin, gas Hidrogen & Helium bisa numpuk banyak. Gravitasinya jadi tameng Bumi, narik asteroid biar gak nabrak kita. Punya Badai Great Red Spot yang udah 300 tahun.</p></div>
 
 <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg"><span class="tahun">PLANET 6</span><h3>🪐 Saturnus - Planet Bercincin</h3><p><b>Asal Usul:</b> Sama kayak Jupiter, Raksasa Gas. Cincinnya baru terbentuk 100 juta tahun lalu, dari bulan es yang hancur ketarik gravitasi Saturnus. Cincinnya dari es & batu yang muter-muter.</p></div>
 
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg"><span class="tahun">PLANET 7</span><h3>🩵 Uranus - Planet Miring</h3><p><b>Asal Usul:</b> Planet es yang dingin. Dulu ditabrak planet segede Bumi, makanya sampai sekarang miring 98 derajat, kayak menggelinding. Warna biru muda karena gas Metana. Ditemukan tahun 1781 oleh William Herschel.</p></div>
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg"><span class="tahun">PLANET 7</span><h3>🩵 Uranus - Planet Miring</h3><p><b>Asal Usul:</b> Planet es yang dingin. Dulu ditabrak planet segede Bumi, makanya sampai sekarang miring 98 derajat, kayak menggelinding. Warna biru muda karena gas Metana. Ditemukan tahun 1781.</p></div>
 
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg"><span class="tahun">PLANET 8</span><h3>💙 Neptunus - Planet Terjauh</h3><p><b>Asal Usul:</b> Planet es terjauh. Ditemukan bukan karena diliat, tapi karena dihitung matematika tahun 1846! Orbit Uranus aneh, ilmuwan ngitung pasti ada planet lain yang narik. Anginnya paling kenceng: 2100 km/jam.</p></div>
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg"><span class="tahun">PLANET 8</span><h3>💙 Neptunus - Planet Terjauh</h3><p><b>Asal Usul:</b> Planet es terjauh. Ditemukan bukan karena diliat, tapi karena dihitung matematika tahun 1846! Anginnya paling kenceng: 2100 km/jam.</p></div>
 </div>
 
 <!-- ================= RUANG 2: BINTANG ================= -->
 <div id="ruangBintang" class="hidden">
-<div class="judul-ruang"><h2>☀️ RUANG 2 - SEJARAH ASAL USUL BINTANG</h2><p>Bintang di Tata Surya kita cuma ada 1: MATAHARI. Ini sejarahnya!</p></div>
+<div class="judul-ruang"><h2>☀️ RUANG 2 - SEJARAH ASAL USUL BINTANG</h2><p>Bintang di Tata Surya kita cuma ada 1: MATAHARI + 2 penjelajah yang udah keluar Tata Surya!</p></div>
 
 <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Sun_in_X-Ray.png"><span class="tahun">4,6 MILIAR TAHUN LALU - TAHAP 1</span><h3>☁️ Awalnya Cuma Awan Debu - Nebula</h3><p>Dulu belum ada Matahari, belum ada planet. Yang ada cuma awan gas & debu raksasa dingin & gelap namanya <b>Nebula Matahari</b>. Isinya 98% Hidrogen & Helium, sisanya debu besi, silikat, es.</p></div>
 
 <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg"><span class="tahun">TAHAP 2 - MENGKERUT</span><h3>🔥 Awan Keguncang & Makin Panas</h3><p>Ada bintang tua tetangga yang meledak (Supernova). Ledakannya bikin awan Nebula ini keguncang, mulai muter & mengkerut karena gravitasinya sendiri. Bagian tengahnya makin padat, makin panas sampai 15 Juta °C!</p></div>
 
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Solar_sys8.jpg"><span class="tahun">TAHAP 3 - LAHIR!</span><h3>☀️ Matahari Lahir! - Fusi Nuklir</h3><p>Di suhu 15 Juta °C, atom Hidrogen mulai nempel jadi Helium. Ini namanya <b>Reaksi Fusi Nuklir</b>. BOOM! Matahari menyala & bersinar! 99,8% massa Tata Surya itu ya Matahari doang. Sisa debu yang gak kesedot, jadi muter-muter dan jadi 8 planet tadi.</p></div>
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Solar_sys8.jpg"><span class="tahun">TAHAP 3 - LAHIR!</span><h3>☀️ Matahari Lahir! - Fusi Nuklir</h3><p>Di suhu 15 Juta °C, atom Hidrogen mulai nempel jadi Helium. Ini namanya <b>Reaksi Fusi Nuklir</b>. BOOM! Matahari menyala! 99,8% massa Tata Surya itu ya Matahari doang. Sisa debunya jadi 8 planet.</p></div>
+
+<!-- ===== BARU: VOYAGER 1 ===== -->
+<div class="card voyager"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Voyager_spacecraft.jpg"><span class="tahun">BONUS - PENJELAJAH ANTAR BINTANG</span><h3>🛰️ Voyager 1 - Benda Buatan Manusia Paling Jauh</h3><p><b>Sejarah:</b> Diluncurkan NASA tanggal <b>5 September 1977</b>. Tujuan awalnya cuma foto Jupiter & Saturnus doang.</p><p>Tapi Voyager 1 keterusan jalan, tahun 2012 dia jadi benda pertama yang <b>KELUAR dari Tata Surya</b> & masuk Ruang Antarbintang!</p><p>Sekarang jaraknya udah <b>24 Miliar km</b> dari Bumi, sinyalnya butuh 22 JAM buat nyampe ke Bumi. Masih ngirim data sampai sekarang.</p><p><b>Bawa:</b> Piringan Emas (Golden Record) isinya lagu, suara paus, suara hujan, ucapan 55 bahasa, termasuk Bahasa Indonesia: "Selamat malam, hadirin sekalian." Buat alien kalo nemu!</p></div>
+
+<!-- ===== BARU: VOYAGER 2 ===== -->
+<div class="card voyager"><img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Voyager_2_at_Saturn.jpg"><span class="tahun">BONUS - PENJELAJAH ANTAR BINTANG</span><h3>🛰️ Voyager 2 - Satu-satunya Yang Ke Semua Planet Raksasa</h3><p><b>Sejarah:</b> Diluncurkan duluan, tanggal <b>20 Agustus 1977</b>, 16 hari sebelum Voyager 1.</p><p>Voyager 2 itu satu-satunya wahana yang pernah ngunjungin <b>4 planet raksasa sekaligus</b>: Jupiter (1979), Saturnus (1981), Uranus (1986), Neptunus (1989).</p><p>Tahun 2018, dia nyusul Voyager 1, keluar juga dari Tata Surya. Sekarang jaraknya <b>20 Miliar km</b> dari Bumi.</p><p><b>Fakta keren:</b> Komputernya cuma punya memori 69 KB, lebih lemah dari HP lu, tapi bisa terbang 47 tahun tanpa rusak!</p></div>
 
 <div class="card"><span class="tahun">MASA DEPAN MATAHARI</span><h3>🔮 Matahari Bakal Gimana?</h3><p>Umur Matahari sekarang 4,6 Miliar tahun. Masih bakal nyala 5 Miliar tahun lagi. Abis itu bahan bakarnya habis, Matahari ngembang jadi <b>Raksasa Merah</b>, nelan Merkurius & Venus, lalu mengecil jadi <b>Katai Putih</b> dan perlahan padam.</p></div>
 </div>
 
-<!-- ================= RUANG 3: VOYAGER & OPPY ================= -->
-<div id="ruangVoyager" class="hidden">
-<div class="judul-ruang"><h2>🛰️ RUANG 3 - VOYAGER 1, VOYAGER 2 & ROBOT OPPY</h2><p>Manusia ngirim robot buat menjelajah Tata Surya. Ini kisah mereka!</p></div>
-
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Voyager_spacecraft.jpg"><span class="tahun">DILUNCURKAN 5 SEPTEMBER 1977 - NASA</span><h3>🛰️ Voyager 1 - Paling Jauh Dari Bumi!</h3><p><b>Sejarah:</b> Diluncurkan NASA tahun 1977, awalnya cuma mau foto Jupiter & Saturnus. Tapi ternyata awet banget sampai sekarang!</p><p style="margin-top:8px"><b>Misinya:</b> Tahun 1979 foto Jupiter, 1980 foto Saturnus, lalu lanjut terus keluar Tata Surya.</p><p style="margin-top:8px"><b>Rekornya:</b> Tahun 2012 jadi benda buatan manusia PERTAMA yang masuk <b>Ruang Antarbintang</b>. Tahun 1990 sempet foto Bumi dari jarak 6 Miliar km, fotonya namanya <b>Pale Blue Dot</b> - Bumi keliatan cuma titik biru kecil. Sekarang jaraknya udah 24 Miliar km dari Bumi! Masih ngirim sinyal, tapi sinyalnya nyampe 22 jam!</p><p style="margin-top:8px"><b>Bawa apa?</b> Bawa Piringan Emas (Golden Record) isinya lagu, suara manusia, foto Bumi, buat kalo ketemu alien.</p></div>
-
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Voyager_1_at_Jupiter.jpg"><span class="tahun">DILUNCURKAN 20 AGUSTUS 1977 - NASA</span><h3>🛰️ Voyager 2 - Satu-Satunya Yang Ke 4 Planet!</h3><p><b>Sejarah:</b> Kembarannya Voyager 1, tapi jalurnya beda. Diluncurkan duluan, 16 hari lebih awal.</p><p style="margin-top:8px"><b>Misinya:</b> Satu-satunya wahana yang pernah ngunjungin 4 planet raksasa sekaligus! Jupiter (1979), Saturnus (1981), Uranus (1986), Neptunus (1989). Foto-foto Uranus & Neptunus yang lu liat selama ini, itu dari Voyager 2!</p><p style="margin-top:8px"><b>Rekornya:</b> Tahun 2018 juga masuk Ruang Antarbintang, nyusul Voyager 1. Sekarang jaraknya 20 Miliar km, masih hidup dan ngirim data.</p><p style="margin-top:8px"><b>Fakta Unik:</b> Komputernya cuma 69 KB, lebih lemah dari HP kentang lu, tapi bisa terbang 47 tahun di luar angkasa!</p></div>
-
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d8/NASA_Mars_Rover.jpg"><span class="tahun">MENDARAT DI MARS 25 JANUARI 2004 - NASA</span><h3>🤖 Robot Oppy (Opportunity) - Robot Paling Setia di Mars</h3><p><b>Sejarah:</b> Oppy itu robot penjelajah (rover) segede kereta golf, dikirim NASA ke Mars bareng kembarannya Spirit. Tugasnya cuma cari bukti kalo dulu Mars pernah ada air.</p><p style="margin-top:8px"><b>Misi Awal:</b> Cuma ditargetin hidup <b>90 HARI</b> doang. Tapi apa yang terjadi? Oppy malah hidup <b>15 TAHUN!</b> Jalan sejauh 45 km di Mars, ngirim 217.000 foto!</p><p style="margin-top:8px"><b>Penemuannya:</b> Nemu bukti kalo Mars dulu beneran ada air asin, nemu meteorit besi pertama di Mars, foto matahari terbenam yang biru di Mars.</p><p style="margin-top:8px"><b>Akhir yang Sedih 😭:</b> Tahun 2018 ada badai debu raksasa nutupin seluruh Mars. Panel surya Oppy ketutup debu, baterainya habis. Pesan terakhirnya tanggal 10 Juni 2018: <b>"Baterai saya lemah dan mulai gelap"</b> - Terjemahan dari data yang dikirim. NASA coba hubungin 1000x, gak pernah nyambung lagi. Dinyatakan meninggal 13 Februari 2019.</p><p style="margin-top:8px"><b>Kenapa Legendaris:</b> Dari robot yang harusnya mati 90 hari, jadi legenda 15 tahun. Oppy ngajarin kita kalo robot juga bisa punya "semangat".</p></div>
-</div>
-
-<p class="footer">Dibuat dari debu bintang ✨ - Kita semua anaknya bintang 🗿</p>
+<p class="footer">Voyager & Oppy - Bukti manusia pernah menjelajah bintang ✨</p>
 
 <script>
-// BIKIN 80 BINTANG BERKEDIP OTOMATIS
 for(let i=0;i<80;i++){
   let s=document.createElement('div');
   s.className='star';
@@ -112,19 +109,14 @@ for(let i=0;i<80;i++){
 function bukaRuang(nama){
   document.getElementById('ruangPlanet').classList.add('hidden');
   document.getElementById('ruangBintang').classList.add('hidden');
-  document.getElementById('ruangVoyager').classList.add('hidden');
   document.getElementById('tbPlanet').classList.remove('btn-aktif');
   document.getElementById('tbBintang').classList.remove('btn-aktif');
-  document.getElementById('tbVoyager').classList.remove('btn-aktif');
   if(nama==='planet'){
     document.getElementById('ruangPlanet').classList.remove('hidden');
     document.getElementById('tbPlanet').classList.add('btn-aktif');
-  }else if(nama==='bintang'){
+  }else{
     document.getElementById('ruangBintang').classList.remove('hidden');
     document.getElementById('tbBintang').classList.add('btn-aktif');
-  }else{
-    document.getElementById('ruangVoyager').classList.remove('hidden');
-    document.getElementById('tbVoyager').classList.add('btn-aktif');
   }
   window.scrollTo({top:0,behavior:'smooth'});
 }
