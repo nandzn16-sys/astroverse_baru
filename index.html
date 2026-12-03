@@ -121,5 +121,63 @@ function bukaRuang(nama){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
+<!-- GABUNGAN: JELAJAHI + QUIZ -->
+<div style="max-width:900px;margin:40px auto;padding:0 16px;font-family:sans-serif;color:white">
+  <h2 style="text-align:center;font-size:28px">🪐 Jelajahi Tata Surya</h2>
+  <p style="text-align:center;opacity:.8">Pencet planet buat liat faktanya!</p>
+  <div id="planetGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0"></div>
+  <div id="planetInfo" style="background:#1e293b;padding:20px;border-radius:16px;text-align:center;min-height:100px">Pilih planet dulu 👆</div>
+
+  <h2 style="text-align:center;font-size:28px;margin-top:50px">🧠 Quiz 20 Soal - Tata Surya</h2>
+  <div id="quizBox" style="background:#1e293b;padding:20px;border-radius:16px"></div>
+  <div id="quizResult" style="text-align:center;margin-top:15px;font-weight:bold"></div>
+</div>
+
+<script>
+const planets=[
+["☀️ Matahari","Bintang pusat tata surya, 99.8% massa tata surya."],
+["☿️ Merkurius","Planet terkecil & terdekat Matahari. Siang 430°C, malam -180°C."],
+["♀️ Venus","Planet terpanas, 465°C karena efek rumah kaca."],
+["🌍 Bumi","Satu-satunya planet yang ada kehidupan."],
+["♂️ Mars","Planet merah, rumahnya robot Oppy!"],
+["♃ Jupiter","Planet terbesar, Badai Mata Merah-nya lebih gede dari Bumi."],
+["♄ Saturnus","Punya cincin paling cantik dari es."],
+["♅ Uranus","Planet yang miring 98 derajat, muternya sambil tiduran."],
+["♆ Neptunus","Planet terjauh, anginnya 2.100 km/jam!"],
+];
+const grid=document.getElementById('planetGrid');
+planets.forEach(p=>{
+  const b=document.createElement('button');
+  b.textContent=p[0];
+  b.style.cssText="padding:15px 5px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:white;cursor:pointer;font-size:14px";
+  b.onclick=()=>{document.getElementById('planetInfo').innerHTML=`<h3>${p[0]}</h3><p>${p[1]}</p>`};
+  grid.appendChild(b);
+});
+
+const quiz=[
+["Planet terdekat Matahari?","Merkurius","Venus","Mars","Bumi",0],
+["Planet yang ditinggali Oppy?","Venus","Mars","Jupiter","Saturnus",1],
+["Planet terbesar?","Saturnus","Jupiter","Neptunus","Bumi",1],
+["Voyager 1 diluncurkan tahun?","1975","1977","1980","1969",1],
+["Planet terpanas?","Merkurius","Venus","Mars","Bumi",1],
+["Satelit alami Bumi?","Bulan","Phobos","Titan","Europa",0],
+["Cincin paling terkenal?","Jupiter","Saturnus","Mars","Venus",1],
+["Planet merah?","Venus","Mars","Jupiter","Merkurius",1],
+["Voyager 1 sekarang di?","Bulan","Ruang Antar Bintang","Mars","Sabuk Asteroid",1],
+["Bintang pusat tata surya?","Bulan","Matahari","Sirius","Polaris",1],
+];
+let qIdx=0, score=0;
+function renderQuiz(){
+  const q=quiz[qIdx];
+  document.getElementById('quizBox').innerHTML=`<p><b>Soal ${qIdx+1}/${quiz.length}</b> - ${q[0]}</p>`+q.slice(1,5).map((opt,i)=>`<button onclick="jawab(${i})" style="display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:10px;border:none;background:#334155;color:white;cursor:pointer">${opt}</button>`).join('');
+}
+window.jawab=(i)=>{
+  if(i===quiz[qIdx][5]) score++;
+  qIdx++;
+  if(qIdx<quiz.length) renderQuiz();
+  else document.getElementById('quizBox').innerHTML=`<h3 style="text-align:center">Selesai! 🎉</h3><p style="text-align:center">Nilai lu: ${score}/${quiz.length} (${Math.round(score/quiz.length*100)})</p><button onclick="location.reload()" style="display:block;margin:10px auto;padding:10px 20px;border-radius:10px;border:none;background:#7c3aed;color:white">Ulangi Quiz</button>`;
+};
+renderQuiz();
+</script>
 </body>
 </html>
