@@ -3,181 +3,518 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2 Ruang - Asal Usul Tata Surya + Voyager & Oppy</title>
+<title>Tata Surya - Lengkap</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{
-  color:white;min-height:100vh;padding:15px;position:relative;overflow-x:hidden;
-  background: #000 url('https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed;
-  background-size: cover;
-}
-body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:0}
-*{position:relative;z-index:1}
-.star{position:fixed;background:white;border-radius:50%;animation:kedip 2s infinite;z-index:0;pointer-events:none}
-@keyframes kedip{0%,100%{opacity:0.2;transform:scale(0.7)}50%{opacity:1;transform:scale(1.3);box-shadow:0 0 10px 2px white}}
-h1{text-align:center;font-size:27px;line-height:1.2;text-shadow:0 0 15px #a855f7}
-h1 span{color:#facc15}
-.sub{text-align:center;color:#ddd6fe;margin:10px 0 18px;font-size:14px}
-.menu{display:flex;gap:10px;max-width:700px;margin:0 auto 20px}
-.menu button{flex:1;padding:16px 8px;border:none;border-radius:16px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 5px 20px rgba(0,0,0,0.5)}
-.btn-planet{background:linear-gradient(135deg,#6366f1,#06b6d4);color:white}
-.btn-bintang{background:linear-gradient(135deg,#f59e0b,#ef4444);color:white}
-.btn-aktif{outline:3px solid #fff;transform:scale(1.03)}
-.judul-ruang{text-align:center;background:rgba(255,255,255,0.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.3);padding:14px;border-radius:14px;max-width:700px;margin:0 auto 15px}
-.judul-ruang h2{font-size:19px}
-.judul-ruang p{font-size:13px;color:#e9d5ff;margin-top:4px}
-.card{background:rgba(17,20,46,0.92);border:1px solid #4f46e5;border-radius:16px;padding:16px;margin:0 auto 15px;max-width:700px;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
-.card img{width:100%;height:220px;object-fit:cover;border-radius:12px;margin-bottom:10px}
-.card h3{color:#facc15;margin-bottom:6px;font-size:18px}
-.card p{font-size:14px;line-height:1.65;color:#e5e7eb}
-.card b{color:#fde68a}
-.card.oppy{border-color:#ef4444}
-.card.voyager{border-color:#facc15}
-.tahun{background:#facc15;color:black;display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:900;margin-bottom:8px}
-.tahun.merah{background:#ef4444;color:white}
-.hidden{display:none}
-.footer{text-align:center;font-size:12px;color:#c4b5fd;margin:20px 0}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#050816;color:white;padding:20px}
+  h1{text-align:center;font-size:30px;margin:10px 0 5px}
+  h1 span{color:#facc15}
+  p.sub{text-align:center;color:#a5b4fc;margin-bottom:20px}
+  .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:950px;margin:20px auto}
+  .tabs button{padding:12px 16px;border:none;border-radius:20px;font-weight:800;cursor:pointer;background:#1e1b4b;color:white;font-size:13px}
+  .tabs button.active{background:#facc15;color:black}
+  .sub-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px auto;max-width:800px}
+  .sub-tabs button{padding:10px 16px;border:none;border-radius:20px;font-weight:800;cursor:pointer;background:#312e81;color:white;font-size:13px}
+  .sub-tabs button.active{background:#22c55e;color:white}
+  .section{display:none;animation:fade .3s}
+  .section.active{display:block}
+  .sub-section{display:none}
+  .sub-section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .solar-wrap{background:#0a0e2a;border:1px solid #2e33ff;border-radius:20px;padding:20px;max-width:900px;margin:0 auto 20px;overflow:hidden}
+  .solar-wrap h2{text-align:center;color:#facc15;margin-bottom:5px}
+  .solar-wrap p{text-align:center;color:#a5b4fc;font-size:13px;margin-bottom:10px}
+  .solar{position:relative;width:340px;height:340px;margin:15px auto}
+  .sun{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:55px;height:55px;background:radial-gradient(circle,#fef08a,#facc15,#f97316);border-radius:50%;box-shadow:0 0 40px #facc15,0 0 80px #f97316;font-size:28px;display:flex;align-items:center;justify-content:center;z-index:5}
+  .orbit{position:absolute;left:50%;top:50%;border:1px dashed rgba(255,255,255,.25);border-radius:50%;transform:translate(-50%,-50%)}
+  .orbit span{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:18px}
+  .o1{width:80px;height:80px;animation:spin 4s linear infinite}
+  .o2{width:115px;height:115px;animation:spin 7s linear infinite}
+  .o3{width:150px;height:150px;animation:spin 10s linear infinite}
+  .o4{width:185px;height:185px;animation:spin 14s linear infinite}
+  .o5{width:225px;height:225px;animation:spin 22s linear infinite}
+  .o6{width:265px;height:265px;animation:spin 30s linear infinite}
+  .o7{width:305px;height:305px;animation:spin 38s linear infinite}
+  .o8{width:340px;height:340px;animation:spin 48s linear infinite}
+  @keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .controls button,.controls select{padding:10px 16px;border:none;border-radius:12px;font-weight:800;cursor:pointer}
+  .controls button{background:#facc15;color:black}
+  .controls select{background:#1e1b4b;color:white}
+  .paused .orbit{animation-play-state:paused !important}
+  .planets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;max-width:900px;margin:20px auto}
+  .planet{background:#11142e;border:1px solid #2e33ff;border-radius:16px;padding:15px;text-align:center;cursor:pointer}
+  .planet:hover{transform:scale(1.03);border-color:#facc15}
+  .planet .emoji{font-size:45px}
+  .planet h3{margin:8px 0 4px}
+  .planet p{font-size:13px;color:#a5b4fc}
+  #info{background:#11142e;border:1px solid #facc15;border-radius:16px;padding:18px;max-width:900px;margin:20px auto;line-height:1.6;display:none}
+  #info h2{color:#facc15;margin-bottom:8px}
+  #info p{font-size:14.5px;color:#d1d5db}
+  .box{max-width:700px;margin:20px auto;background:#11142e;border:1px solid #6366f1;border-radius:16px;padding:20px;text-align:center}
+  .box h2{color:#facc15;margin-bottom:12px}
+  .box p{line-height:1.6;color:#d1d5db}
+  .btn{padding:12px 20px;border:none;border-radius:12px;font-weight:800;cursor:pointer;font-size:15px;margin-top:12px}
+  .btn-yellow{background:#facc15;color:black}
+  .btn-green{background:#22c55e;color:white}
+  .btn-purple{background:#a855f7;color:white}
+  .game-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+  .game-opts button{padding:14px;background:#1e1b4b;color:white;border:1px solid #6366f1;border-radius:12px;font-weight:700;cursor:pointer;font-size:16px}
+  .game-opts button:hover{background:#312e81}
+  .game-opts button.benar{background:#22c55e !important}
+  .game-opts button.salah{background:#ef4444 !important}
+  .progress-bg{background:#1e1b4b;height:14px;border-radius:20px;overflow:hidden;margin:12px 0}
+  .progress-fill{background:linear-gradient(90deg,#facc15,#f97316,#a855f7);height:100%;width:1%;transition:width .4s;border-radius:20px}
+  .level-badge{display:inline-block;background:#facc15;color:black;padding:6px 16px;border-radius:20px;font-weight:900;font-size:18px;margin:8px 0}
+  .quiz-box{max-width:700px;margin:20px auto;background:#11142e;border:1px solid #6366f1;border-radius:16px;padding:20px}
+  .quiz-box h2{text-align:center;color:#facc15;margin-bottom:15px}
+  .soal{margin-bottom:18px}
+  .soal b{display:block;margin-bottom:8px}
+  .soal label{display:block;background:#1e1b4b;padding:8px 10px;border-radius:10px;margin-bottom:6px;cursor:pointer;font-size:14px}
+  .soal input{margin-right:8px}
+  .btn-quiz{width:100%;padding:12px;background:#22c55e;color:white;border:none;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}
+  #hasil-quiz{text-align:center;margin-top:15px;font-weight:800;font-size:18px}
+  .timeline{max-width:700px;margin:20px auto;position:relative;padding-left:30px;border-left:3px solid #6366f1}
+  .card{background:#11142e;border:1px solid #2e33ff;border-radius:16px;padding:16px;margin-bottom:20px;position:relative;text-align:left}
+  .card::before{content:"";width:16px;height:16px;background:#facc15;border-radius:50%;position:absolute;left:-40px;top:20px;border:3px solid #050816;box-shadow:0 0 0 3px #facc15}
+  .tahun{background:#facc15;color:black;display:inline-block;padding:3px 12px;border-radius:20px;font-weight:800;font-size:13px;margin-bottom:8px}
+  .card h2{font-size:19px;margin-bottom:6px}
+  .card p{font-size:14.5px;line-height:1.6;color:#d1d5db}
+  .card b{color:#fff}
+  .tag{display:inline-block;margin-top:8px;font-size:12px;background:#1e1b4b;padding:4px 10px;border-radius:20px;color:#c7d2fe}
 </style>
 </head>
 <body>
 
-<h1>🌌 2 RUANG ASAL USUL<br><span>TATA SURYA KITA</span></h1>
-<p class="sub">Ruang 1 Planet + Oppy | Ruang 2 Bintang + Voyager 🗿</p>
+<h1>🌌 Tata <span>Surya</span></h1>
+<p class="sub">Jelajahi, Main, & Belajar - Dijamin Ga Bosen!</p>
 
-<div class="menu">
-<button id="tbPlanet" class="btn-planet btn-aktif" onclick="bukaRuang('planet')">🪐 RUANG 1<br>ASAL USUL PLANET</button>
-<button id="tbBintang" class="btn-bintang" onclick="bukaRuang('bintang')">☀️ RUANG 2<br>ASAL USUL BINTANG</button>
+<div class="tabs">
+  <button class="active" onclick="pindah('jelajahi',this)">🪐 Jelajahi</button>
+  <button onclick="pindah('fakta',this)">🎲 Fakta Acak</button>
+  <button onclick="pindah('game',this)">🎮 Game 100 Level</button>
+  <button onclick="pindah('asal',this)">🌟 Asal Usul</button>
+  <button onclick="pindah('quiz',this)">🧠 Quiz 36 Soal</button>
+  <button onclick="pindah('sejarah',this)">📜 Sejarah</button>
 </div>
 
-<!-- ================= RUANG 1: PLANET ================= -->
-<div id="ruangPlanet">
-<div class="judul-ruang"><h2>🪐 RUANG 1 - SEJARAH ASAL USUL PLANET</h2><p>Gimana 8 planet tercipta + Robot Oppy yang berjuang di Mars</p></div>
-
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Mercury_in_color_-_Prockter07_centered.jpg"><span class="tahun">PLANET 1</span><h3>☿️ Merkurius</h3><p><b>Asal Usul:</b> Terbentuk paling dekat Matahari, 4,6 Miliar tahun lalu dari debu besi & batu. Panas banget, gasnya kabur semua. Dulu pernah ditabrak benda gede sampai kulitnya hilang, sisanya inti besi raksasa. Makanya kecil tapi padat banget.</p></div>
-
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg"><span class="tahun">PLANET 2</span><h3>♀️ Venus</h3><p><b>Asal Usul:</b> Dulu mirip banget sama Bumi, ada lautan. Tapi efek rumah kaca kebablasan, airnya menguap semua, jadi planet terpanas 464°C. Atmosfernya tebal banget isinya CO2.</p></div>
-
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg"><span class="tahun">PLANET 3</span><h3>🌍 Bumi - Rumah Kita</h3><p><b>Asal Usul:</b> Jaraknya PAS dari Matahari, di Zona Layak Huni. Awalnya bola api panas, lalu mendingin. Asteroid bawa air jadi lautan. Dulu ditabrak planet Theia, serpihannya jadi Bulan. Satu-satunya planet yang ada kehidupan.</p></div>
-
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg"><span class="tahun">PLANET 4</span><h3>🔴 Mars</h3><p><b>Asal Usul:</b> Dulu ada sungai & danau kayak Bumi. Tapi intinya mendingin, medan magnetnya hilang, atmosfernya kabur. Airnya beku di bawah tanah. Punya gunung tertinggi di Tata Surya: Olympus Mons setinggi 21 km.</p></div>
-
-<!-- ===== BARU: ROBOT OPPY DI MARS ===== -->
-<div class="card oppy"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Opportunity_rover_artist_concept.jpg"><span class="tahun merah">BONUS - ROBOT DI MARS</span><h3>🤖 Oppy - Robot Paling Setia di Mars</h3><p><b>Nama Asli:</b> Opportunity Rover, NASA.</p><p><b>Sejarah:</b> Mendarat di Mars tanggal <b>25 Januari 2004</b>. Misinya cuma ditarget 90 hari doang! Tapi Oppy malah bertahan <b>15 TAHUN</b>, jalan 45 km, ngirim 217.000 foto Mars.</p><p>Oppy nemuin bukti kalo Mars dulu pernah ada air cair, yang bikin ilmuwan yakin Mars dulu bisa ditinggali.</p><p><b>Akhirnya:</b> Tahun 2018, Mars kena badai debu raksasa yang nutupin Matahari berbulan-bulan. Panel surya Oppy gak bisa ngecas. Pesan terakhirnya yang bikin NASA nangis: <b>"Baterai ku lemah dan mulai gelap."</b> 🥺</p><p>10 Juni 2018 Oppy resmi dinyatakan mati. NASA bilang: "Oppy, kamu tugasmu sudah selesai, istirahatlah."</p></div>
-
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg"><span class="tahun">PLANET 5</span><h3>🟠 Jupiter - Raksasa Gas</h3><p><b>Asal Usul:</b> Lahir paling duluan & paling gede, 1300x Bumi. Karena jauh dari Matahari, dingin, gas Hidrogen & Helium bisa numpuk banyak. Gravitasinya jadi tameng Bumi, narik asteroid biar gak nabrak kita. Punya Badai Great Red Spot yang udah 300 tahun.</p></div>
-
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg"><span class="tahun">PLANET 6</span><h3>🪐 Saturnus - Planet Bercincin</h3><p><b>Asal Usul:</b> Sama kayak Jupiter, Raksasa Gas. Cincinnya baru terbentuk 100 juta tahun lalu, dari bulan es yang hancur ketarik gravitasi Saturnus. Cincinnya dari es & batu yang muter-muter.</p></div>
-
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg"><span class="tahun">PLANET 7</span><h3>🩵 Uranus - Planet Miring</h3><p><b>Asal Usul:</b> Planet es yang dingin. Dulu ditabrak planet segede Bumi, makanya sampai sekarang miring 98 derajat, kayak menggelinding. Warna biru muda karena gas Metana. Ditemukan tahun 1781.</p></div>
-
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg"><span class="tahun">PLANET 8</span><h3>💙 Neptunus - Planet Terjauh</h3><p><b>Asal Usul:</b> Planet es terjauh. Ditemukan bukan karena diliat, tapi karena dihitung matematika tahun 1846! Anginnya paling kenceng: 2100 km/jam.</p></div>
+<!-- JELAJAHI -->
+<div id="jelajahi" class="section active">
+  <div class="solar-wrap">
+    <h2>☀️ Animasi Tata Surya</h2>
+    <p>Planet-planet lagi muter ngelilingin Matahari! Atur kecepatannya sesuka lu.</p>
+    <div class="solar" id="solarBox">
+      <div class="sun">☀️</div>
+      <div class="orbit o1"><span>☿️</span></div>
+      <div class="orbit o2"><span>♀️</span></div>
+      <div class="orbit o3"><span>🌍</span></div>
+      <div class="orbit o4"><span>🔴</span></div>
+      <div class="orbit o5"><span>🟠</span></div>
+      <div class="orbit o6"><span>🪐</span></div>
+      <div class="orbit o7"><span>🩵</span></div>
+      <div class="orbit o8"><span>💙</span></div>
+    </div>
+    <div class="controls">
+      <button onclick="togglePause()">⏸️ Pause / ▶️ Play</button>
+      <select onchange="gantiSpeed(this.value)">
+        <option value="1">🐢 Lambat</option>
+        <option value="2" selected>🚶 Normal</option>
+        <option value="5">🏃 Cepet</option>
+        <option value="10">🚀 SUPER CEPET</option>
+      </select>
+    </div>
+  </div>
+  <p class="sub">Klik planet untuk lihat info lengkapnya!</p>
+  <div class="planets">
+    <div class="planet" onclick="showPlanet('Merkurius','Planet terkecil dan terdekat dari Matahari. 1 hari di Merkurius = 59 hari di Bumi. Permukaannya penuh kawah seperti Bulan.','57,9 Juta km')"><div class="emoji">☿️</div><h3>Merkurius</h3><p>Planet Terkecil</p></div>
+    <div class="planet" onclick="showPlanet('Venus','Planet terpanas di Tata Surya, suhunya 464°C karena efek rumah kaca. Berputar terbalik, mataharinya terbit dari barat!','108,2 Juta km')"><div class="emoji">♀️</div><h3>Venus</h3><p>Bintang Kejora</p></div>
+    <div class="planet" onclick="showPlanet('Bumi','Satu-satunya planet yang diketahui ada kehidupan. 71% permukaannya laut. Memiliki 1 bulan.','149,6 Juta km')"><div class="emoji">🌍</div><h3>Bumi</h3><p>Rumah Kita</p></div>
+    <div class="planet" onclick="showPlanet('Mars','Planet Merah karena debu besi. Punya gunung tertinggi di Tata Surya: Olympus Mons (21 km).','227,9 Juta km')"><div class="emoji">🔴</div><h3>Mars</h3><p>Planet Merah</p></div>
+    <div class="planet" onclick="showPlanet('Jupiter','Planet terbesar di Tata Surya, 1300x Bumi! Punya Bintik Merah Raksasa, badai yang sudah 300 tahun tidak berhenti.','778,5 Juta km')"><div class="emoji">🟠</div><h3>Jupiter</h3><p>Raksasa Gas</p></div>
+    <div class="planet" onclick="showPlanet('Saturnus','Planet bercincin paling indah. Cincinnya terbuat dari es dan batu. Jika ada lautan cukup besar, Saturnus bisa mengapung!','1,43 Miliar km')"><div class="emoji">🪐</div><h3>Saturnus</h3><p>Bercincin</p></div>
+    <div class="planet" onclick="showPlanet('Uranus','Planet es yang berputar miring 98 derajat, jadi seperti menggelinding! Warnanya biru muda karena gas metana.','2,87 Miliar km')"><div class="emoji">🩵</div><h3>Uranus</h3><p>Planet Miring</p></div>
+    <div class="planet" onclick="showPlanet('Neptunus','Planet terjauh & berangin paling kencang (2100 km/jam). Ditemukan lewat hitungan matematika tahun 1846.','4,50 Miliar km')"><div class="emoji">💙</div><h3>Neptunus</h3><p>Planet Terjauh</p></div>
+  </div>
+  <div id="info"><h2 id="info-nama"></h2><p id="info-desc"></p><p id="info-jarak" style="margin-top:8px;color:#facc15;font-weight:700"></p></div>
 </div>
 
-<!-- ================= RUANG 2: BINTANG ================= -->
-<div id="ruangBintang" class="hidden">
-<div class="judul-ruang"><h2>☀️ RUANG 2 - SEJARAH ASAL USUL BINTANG</h2><p>Bintang di Tata Surya kita cuma ada 1: MATAHARI + 2 penjelajah yang udah keluar Tata Surya!</p></div>
-
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Sun_in_X-Ray.png"><span class="tahun">4,6 MILIAR TAHUN LALU - TAHAP 1</span><h3>☁️ Awalnya Cuma Awan Debu - Nebula</h3><p>Dulu belum ada Matahari, belum ada planet. Yang ada cuma awan gas & debu raksasa dingin & gelap namanya <b>Nebula Matahari</b>. Isinya 98% Hidrogen & Helium, sisanya debu besi, silikat, es.</p></div>
-
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg"><span class="tahun">TAHAP 2 - MENGKERUT</span><h3>🔥 Awan Keguncang & Makin Panas</h3><p>Ada bintang tua tetangga yang meledak (Supernova). Ledakannya bikin awan Nebula ini keguncang, mulai muter & mengkerut karena gravitasinya sendiri. Bagian tengahnya makin padat, makin panas sampai 15 Juta °C!</p></div>
-
-<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Solar_sys8.jpg"><span class="tahun">TAHAP 3 - LAHIR!</span><h3>☀️ Matahari Lahir! - Fusi Nuklir</h3><p>Di suhu 15 Juta °C, atom Hidrogen mulai nempel jadi Helium. Ini namanya <b>Reaksi Fusi Nuklir</b>. BOOM! Matahari menyala! 99,8% massa Tata Surya itu ya Matahari doang. Sisa debunya jadi 8 planet.</p></div>
-
-<!-- ===== BARU: VOYAGER 1 ===== -->
-<div class="card voyager"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Voyager_spacecraft.jpg"><span class="tahun">BONUS - PENJELAJAH ANTAR BINTANG</span><h3>🛰️ Voyager 1 - Benda Buatan Manusia Paling Jauh</h3><p><b>Sejarah:</b> Diluncurkan NASA tanggal <b>5 September 1977</b>. Tujuan awalnya cuma foto Jupiter & Saturnus doang.</p><p>Tapi Voyager 1 keterusan jalan, tahun 2012 dia jadi benda pertama yang <b>KELUAR dari Tata Surya</b> & masuk Ruang Antarbintang!</p><p>Sekarang jaraknya udah <b>24 Miliar km</b> dari Bumi, sinyalnya butuh 22 JAM buat nyampe ke Bumi. Masih ngirim data sampai sekarang.</p><p><b>Bawa:</b> Piringan Emas (Golden Record) isinya lagu, suara paus, suara hujan, ucapan 55 bahasa, termasuk Bahasa Indonesia: "Selamat malam, hadirin sekalian." Buat alien kalo nemu!</p></div>
-
-<!-- ===== BARU: VOYAGER 2 ===== -->
-<div class="card voyager"><img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Voyager_2_at_Saturn.jpg"><span class="tahun">BONUS - PENJELAJAH ANTAR BINTANG</span><h3>🛰️ Voyager 2 - Satu-satunya Yang Ke Semua Planet Raksasa</h3><p><b>Sejarah:</b> Diluncurkan duluan, tanggal <b>20 Agustus 1977</b>, 16 hari sebelum Voyager 1.</p><p>Voyager 2 itu satu-satunya wahana yang pernah ngunjungin <b>4 planet raksasa sekaligus</b>: Jupiter (1979), Saturnus (1981), Uranus (1986), Neptunus (1989).</p><p>Tahun 2018, dia nyusul Voyager 1, keluar juga dari Tata Surya. Sekarang jaraknya <b>20 Miliar km</b> dari Bumi.</p><p><b>Fakta keren:</b> Komputernya cuma punya memori 69 KB, lebih lemah dari HP lu, tapi bisa terbang 47 tahun tanpa rusak!</p></div>
-
-<div class="card"><span class="tahun">MASA DEPAN MATAHARI</span><h3>🔮 Matahari Bakal Gimana?</h3><p>Umur Matahari sekarang 4,6 Miliar tahun. Masih bakal nyala 5 Miliar tahun lagi. Abis itu bahan bakarnya habis, Matahari ngembang jadi <b>Raksasa Merah</b>, nelan Merkurius & Venus, lalu mengecil jadi <b>Katai Putih</b> dan perlahan padam.</p></div>
+<!-- FAKTA -->
+<div id="fakta" class="section">
+  <div class="box">
+    <h2>🎲 Fakta Acak Tata Surya</h2>
+    <p id="fakta-text" style="font-size:18px;min-height:80px">Pencet tombol di bawah, nanti keluar fakta yang bikin lu kaget!</p>
+    <button class="btn btn-yellow" onclick="acakFakta()">🎲 Kasih Fakta Lain!</button>
+    <p id="fakta-count" style="margin-top:12px;color:#a5b4fc;font-size:13px"></p>
+  </div>
 </div>
 
-<p class="footer">Voyager & Oppy - Bukti manusia pernah menjelajah bintang ✨</p>
+<!-- GAME 100 LEVEL -->
+<div id="game" class="section">
+  <div class="box">
+    <h2>🎮 Tebak Tebakan Alam Semesta</h2>
+    <p style="color:#a5b4fc;font-size:13px">100 Level! Makin naik, makin susah! Bisa sampe Level 100 ga?</p>
+    <div class="level-badge" id="game-level">LEVEL 1 / 100</div>
+    <p id="game-rank" style="font-weight:800;color:#a855f7">🌱 RANK: PEMULA</p>
+    <p id="game-stat" style="font-weight:800;color:#facc15">Skor: 0 | Nyawa: ❤️❤️❤️ | Streak: 🔥0</p>
+    <div class="progress-bg"><div class="progress-fill" id="game-progress"></div></div>
+    <p id="game-soal" style="font-size:20px;margin:18px 0;font-weight:700">Pencet Mulai buat main!</p>
+    <div class="game-opts" id="game-opts"></div>
+    <p id="game-msg" style="margin-top:12px;font-weight:700;min-height:24px"></p>
+    <button class="btn btn-green" onclick="mulaiGame()">▶️ Mulai / Ulang Dari Level 1</button>
+    <button class="btn btn-purple" onclick="lanjutLevel()">⏭️ Lompat ke Level 50 (Mode Sepuh)</button>
+    <p style="font-size:12px;color:#a5b4fc;margin-top:12px">Level 1-20: Gampang 🟢 | 21-50: Sedang 🟡 | 51-80: Susah 🔴 | 81-100: DEWA 👑</p>
+  </div>
+</div>
+
+<!-- ASAL USUL -->
+<div id="asal" class="section">
+  <h1>🌟 Asal Usul <span>Bintang & Planet</span></h1>
+  <p class="sub">Gimana awalnya Tata Surya kita bisa tercipta?</p>
+  <div class="timeline">
+    <div class="card"><span class="tahun">TAHAP 1</span><h2>☁️ Awalnya Cuma Awan Debu - Nebula</h2><p>Dulu belum ada apa-apa. Yang ada cuma <b>awan gas & debu raksasa</b> namanya <b>Nebula Matahari</b>. Isinya 98% Hidrogen & Helium. Ada bintang tua meledak, guncangannya bikin awan ini runtuh.</p><span class="tag">✨ Awal Segalanya</span></div>
+    <div class="card"><span class="tahun">TAHAP 2</span><h2>☀️ Lahirnya Matahari</h2><p>Tengahnya makin padat & panas sampai 15 Juta °C. Terjadi <b>reaksi fusi nuklir</b>. <b>DUAR! Matahari lahir!</b> 99,8% massa Tata Surya itu ya Matahari doang.</p><span class="tag">🔥 Bintang Lahir</span></div>
+    <div class="card"><span class="tahun">TAHAP 3</span><h2>🪨 Lahirnya Planet - Akresi</h2><p>Sisa debu muter-muter jadi piringan pipih. Debu kecil saling tabrak & nempel, makin lama makin gede. Proses ini namanya <b>AKRESI</b>.</p><span class="tag">🪐 Planet Lahir</span></div>
+    <div class="card"><span class="tahun">TAHAP 4</span><h2>🌍 Planet Batu vs Planet Gas</h2><p><b>Planet Dalam:</b> Deket Matahari, panas, cuma sisa batu & besi.<br><br><b>Planet Luar:</b> Jauh, dingin, gas bisa beku & numpuk. Makanya jadi raksasa gas.</p><span class="tag">🤔 Kenapa Beda?</span></div>
+    <div class="card"><span class="tahun">TAHAP 5</span><h2>🌋 Tabrakan & Bulan</h2><p>Bumi pernah ditabrak planet seukuran Mars namanya <b>Theia</b>. Serpihannya terlempar dan jadi <b>BULAN!</b></p><span class="tag">🌕 Lahirnya Bulan</span></div>
+    <div class="card"><span class="tahun">KESIMPULAN</span><h2>✨ Kita Terbuat Dari Debu Bintang!</h2><p>Besi di darah kita, kalsium di tulang kita, itu semua sisa ledakan bintang tua miliaran tahun lalu.</p><span class="tag">💫 Mindblowing</span></div>
+  </div>
+</div>
+
+<!-- QUIZ 36 -->
+<div id="quiz" class="section">
+  <div class="quiz-box">
+    <h2>🧠 Quiz Tata Surya - 36 Soal</h2>
+    <p style="text-align:center;color:#a5b4fc;font-size:13px;margin-bottom:15px">36 soal campuran: planet, sejarah, astronomi, & PD2! Berani dapet 100?</p>
+    <div id="quiz-list"></div>
+    <button class="btn-quiz" onclick="cekQuiz()">Cek Nilai!</button>
+    <div id="hasil-quiz"></div>
+  </div>
+</div>
+
+<!-- SEJARAH -->
+<div id="sejarah" class="section">
+  <h1>🌌 Sejarah <span>Lengkap</span></h1>
+  <p class="sub">Pilih sejarah yang mau lu baca!</p>
+  <div class="sub-tabs">
+    <button class="active" onclick="pindahSejarah('sej-tata',this)">🌌 Tata Surya</button>
+    <button onclick="pindahSejarah('sej-astro',this)">🔭 Astronomi</button>
+    <button onclick="pindahSejarah('sej-pd2',this)">⚔️ Perang Dunia 2</button>
+  </div>
+  <div id="sej-tata" class="sub-section active">
+    <div class="timeline">
+      <div class="card"><span class="tahun">4,6 MILIAR TAHUN LALU</span><h2>☀️ Lahirnya Tata Surya</h2><p>Tata Surya lahir dari <b>awan gas dan debu raksasa</b> yang runtuh karena gravitasi. Bagian tengahnya menjadi Matahari.</p><span class="tag">✨ Awal Segalanya</span></div>
+      <div class="card"><span class="tahun">1543</span><h2>🔭 Copernicus: Matahari Pusatnya!</h2><p><b>Nicolaus Copernicus</b> menyatakan: <b>"Matahari yang di tengah, Bumi yang mengelilingi Matahari!"</b></p><span class="tag">📚 Revolusi Astronomi</span></div>
+      <div class="card"><span class="tahun">1609</span><h2>🔭 Galileo & Teleskop</h2><p><b>Galileo Galilei</b> melihat Bulan punya kawah, Jupiter punya 4 bulan.</p><span class="tag">🔭 Era Teleskop</span></div>
+      <div class="card"><span class="tahun">1781</span><h2>🩵 Uranus Ditemukan</h2><p><b>William Herschel</b> menemukan planet baru! Namanya <b>Uranus</b>.</p><span class="tag">😲 Penemuan Tak Sengaja</span></div>
+      <div class="card"><span class="tahun">1846</span><h2>💙 Neptunus Ditemukan Lewat Hitungan!</h2><p>Neptunus ditemukan bukan karena dilihat, tapi karena <b>dihitung!</b></p><span class="tag">🧮 Planet Matematika</span></div>
+      <div class="card"><span class="tahun">1969</span><h2>🚀 Manusia Pertama ke Bulan!</h2><p><b>Apollo 11</b> mendarat di Bulan. <b>Neil Armstrong</b> mengucapkan kalimat legendarisnya.</p><span class="tag">🌕 Apollo 11</span></div>
+      <div class="card"><span class="tahun">1977</span><h2>🛰️ Voyager Menjelajah Jauh</h2><p>NASA mengirim <b>Voyager 1 & 2</b>. Kini Voyager 1 sudah di <b>luar Tata Surya!</b></p><span class="tag">🌌 Antar Bintang</span></div>
+      <div class="card"><span class="tahun">2006</span><h2>😭 Pluto Berubah Status</h2><p>Pluto diubah menjadi <b>"Planet Kerdil"</b>. Tata Surya tinggal 8 planet!</p><span class="tag">💔 RIP Pluto</span></div>
+      <div class="card"><span class="tahun">1 APRIL 2026</span><h2>🚀 Artemis II Meluncur!</h2><p>4 astronot: <b>Reid Wiseman, Victor Glover, Christina Koch, Jeremy Hansen</b> mengelilingi Bulan dan kembali selamat.</p><span class="tag">🌕 Kembali ke Bulan</span></div>
+    </div>
+  </div>
+  <div id="sej-astro" class="sub-section">
+    <div class="timeline">
+      <div class="card"><span class="tahun">3000 SM</span><h2>🏺 Babilonia & Mesir</h2><p>Manusia pertama yang mencatat gerakan bintang & planet. Mereka bikin <b>kalender pertama</b> dari posisi Matahari & Bulan.</p><span class="tag">🏛️ Astronomi Kuno</span></div>
+      <div class="card"><span class="tahun">1543</span><h2>🌞 Copernicus Balik Meja!</h2><p><b>Copernicus</b> bilang: <b>"Eh, Matahari yang di tengah, bukan Bumi!"</b></p><span class="tag">🔥 Revolusi</span></div>
+      <div class="card"><span class="tahun">1609</span><h2>🔭 Galileo Dihukum!</h2><p><b>Galileo</b> bikin teleskop, liat Bulan berkawah, Jupiter punya bulan. Dia dukung Copernicus, akhirnya <b>dihukum tahanan rumah seumur hidup</b>!</p><span class="tag">😢 Dihukum Gereja</span></div>
+      <div class="card"><span class="tahun">1687</span><h2>🍎 Newton & Gravitasi</h2><p><b>Isaac Newton</b> liat apel jatuh, kepikiran: <b>"Kenapa Bulan ga jatuh ke Bumi?"</b> Lahirlah <b>Hukum Gravitasi</b>!</p><span class="tag">🧠 Jenius</span></div>
+      <div class="card"><span class="tahun">1924</span><h2>🌌 Hubble: Alam Semesta Luas Banget!</h2><p><b>Edwin Hubble</b> buktikan kalo Bima Sakti bukan satu-satunya galaksi. Ada <b>miliaran galaksi lain!</b></p><span class="tag">🤯 Mindblowing</span></div>
+      <div class="card"><span class="tahun">1990 - SEKARANG</span><h2>🔭 Hubble & James Webb</h2><p><b>Hubble (1990)</b> foto galaksi terjauh. <b>James Webb (2021)</b> bisa liat cahaya dari <b>13,5 miliar tahun lalu!</b></p><span class="tag">👁️ Mata Super</span></div>
+    </div>
+  </div>
+  <div id="sej-pd2" class="sub-section">
+    <div class="timeline">
+      <div class="card"><span class="tahun">1 SEPT 1939</span><h2>💥 Perang Dimulai! Jerman Serang Polandia</h2><p><b>Adolf Hitler</b> & Jerman menyerang Polandia pake taktik <b>Blitzkrieg</b> (perang kilat). <b>Perang Dunia 2 dimulai!</b></p><span class="tag">⚠️ Awal Perang</span></div>
+      <div class="card"><span class="tahun">1940</span><h2>🇫🇷 Prancis Jatuh & Battle of Britain</h2><p>Jerman kuasai Prancis dalam 6 minggu! Lalu serang Inggris lewat udara, tapi <b>Inggris berhasil bertahan</b>!</p><span class="tag">✈️ Perang Udara</span></div>
+      <div class="card"><span class="tahun">22 JUNI 1941</span><h2>🐻 Jerman Serang Uni Soviet</h2><p>Hitler serang Soviet dengan 3 juta tentara! Tapi <b>musim dingin Rusia</b> bikin tentara Jerman beku & kalah.</p><span class="tag">❄️ Musim Dingin Mematikan</span></div>
+      <div class="card"><span class="tahun">7 DES 1941</span><h2>💣 Pearl Harbor! Amerika Masuk Perang!</h2><p><b>Jepang menyerang Pearl Harbor</b>! 2.400 tentara Amerika tewas. Besoknya Amerika nyatakan perang!</p><span class="tag">🇺🇸 Amerika Masuk</span></div>
+      <div class="card"><span class="tahun">1942 - 1943</span><h2>🔥 Pertempuran Stalingrad</h2><p>Pertempuran paling berdarah! <b>2 juta orang tewas!</b> Jerman kalah total.</p><span class="tag">💀 Paling Berdarah</span></div>
+      <div class="card"><span class="tahun">1942 - 1945</span><h2>🇮🇩 Indonesia & Jepang</h2><p>Jepang jajah Indonesia, usir Belanda. <b>Romusha (kerja paksa)</b> bikin jutaan rakyat menderita.</p><span class="tag">🇮🇩 Indonesia Dijajah</span></div>
+      <div class="card"><span class="tahun">6 JUNI 1944</span><h2>🏖️ D-Day! Pendaratan Normandia</h2><p><b>156.000 tentara Sekutu</b> mendarat di pantai Normandia, Prancis!</p><span class="tag">🌊 Invasi Terbesar</span></div>
+      <div class="card"><span class="tahun">30 APRIL 1945</span><h2>💀 Hitler Bunuh Diri, Jerman Menyerah</h2><p>Berlin dikepung Soviet. <b>Hitler bunuh diri di bunker</b>. 8 Mei 1945, Jerman menyerah!</p><span class="tag">🏳️ Jerman Kalah</span></div>
+      <div class="card"><span class="tahun">6 & 9 AGUSTUS 1945</span><h2>☢️ Bom Atom Hiroshima & Nagasaki</h2><p>Amerika jatuhkan <b>bom atom</b> di Hiroshima & Nagasaki. 200.000+ orang tewas.</p><span class="tag">💥 Bom Atom</span></div>
+      <div class="card"><span class="tahun">15 AGUSTUS 1945</span><h2>🏳️ Jepang Menyerah, PD2 Berakhir!</h2><p>Jepang menyerah! <b>2 hari kemudian, 17 Agustus 1945, Indonesia Merdeka!</b></p><span class="tag">🇮🇩 Indonesia Merdeka!</span></div>
+    </div>
+  </div>
+</div>
 
 <script>
-for(let i=0;i<80;i++){
-  let s=document.createElement('div');
-  s.className='star';
-  let size=Math.random()*3+1;
-  s.style.width=size+'px'; s.style.height=size+'px';
-  s.style.left=Math.random()*100+'vw';
-  s.style.top=Math.random()*100+'vh';
-  s.style.animationDelay=(Math.random()*2)+'s';
-  s.style.animationDuration=(Math.random()*2+1)+'s';
-  document.body.appendChild(s);
-}
-function bukaRuang(nama){
-  document.getElementById('ruangPlanet').classList.add('hidden');
-  document.getElementById('ruangBintang').classList.add('hidden');
-  document.getElementById('tbPlanet').classList.remove('btn-aktif');
-  document.getElementById('tbBintang').classList.remove('btn-aktif');
-  if(nama==='planet'){
-    document.getElementById('ruangPlanet').classList.remove('hidden');
-    document.getElementById('tbPlanet').classList.add('btn-aktif');
-  }else{
-    document.getElementById('ruangBintang').classList.remove('hidden');
-    document.getElementById('tbBintang').classList.add('btn-aktif');
-  }
+function pindah(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
-</script>
-<!-- GABUNGAN: JELAJAHI + QUIZ -->
-<div style="max-width:900px;margin:40px auto;padding:0 16px;font-family:sans-serif;color:white">
-  <h2 style="text-align:center;font-size:28px">🪐 Jelajahi Tata Surya</h2>
-  <p style="text-align:center;opacity:.8">Pencet planet buat liat faktanya!</p>
-  <div id="planetGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0"></div>
-  <div id="planetInfo" style="background:#1e293b;padding:20px;border-radius:16px;text-align:center;min-height:100px">Pilih planet dulu 👆</div>
-
-  <h2 style="text-align:center;font-size:28px;margin-top:50px">🧠 Quiz 20 Soal - Tata Surya</h2>
-  <div id="quizBox" style="background:#1e293b;padding:20px;border-radius:16px"></div>
-  <div id="quizResult" style="text-align:center;margin-top:15px;font-weight:bold"></div>
-</div>
-
-<script>
-const planets=[
-["☀️ Matahari","Bintang pusat tata surya, 99.8% massa tata surya."],
-["☿️ Merkurius","Planet terkecil & terdekat Matahari. Siang 430°C, malam -180°C."],
-["♀️ Venus","Planet terpanas, 465°C karena efek rumah kaca."],
-["🌍 Bumi","Satu-satunya planet yang ada kehidupan."],
-["♂️ Mars","Planet merah, rumahnya robot Oppy!"],
-["♃ Jupiter","Planet terbesar, Badai Mata Merah-nya lebih gede dari Bumi."],
-["♄ Saturnus","Punya cincin paling cantik dari es."],
-["♅ Uranus","Planet yang miring 98 derajat, muternya sambil tiduran."],
-["♆ Neptunus","Planet terjauh, anginnya 2.100 km/jam!"],
-];
-const grid=document.getElementById('planetGrid');
-planets.forEach(p=>{
-  const b=document.createElement('button');
-  b.textContent=p[0];
-  b.style.cssText="padding:15px 5px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:white;cursor:pointer;font-size:14px";
-  b.onclick=()=>{document.getElementById('planetInfo').innerHTML=`<h3>${p[0]}</h3><p>${p[1]}</p>`};
-  grid.appendChild(b);
-});
-
-const quiz=[
-["Planet terdekat Matahari?","Merkurius","Venus","Mars","Bumi",0],
-["Planet yang ditinggali Oppy?","Venus","Mars","Jupiter","Saturnus",1],
-["Planet terbesar?","Saturnus","Jupiter","Neptunus","Bumi",1],
-["Voyager 1 diluncurkan tahun?","1975","1977","1980","1969",1],
-["Planet terpanas?","Merkurius","Venus","Mars","Bumi",1],
-["Satelit alami Bumi?","Bulan","Phobos","Titan","Europa",0],
-["Cincin paling terkenal?","Jupiter","Saturnus","Mars","Venus",1],
-["Planet merah?","Venus","Mars","Jupiter","Merkurius",1],
-["Voyager 1 sekarang di?","Bulan","Ruang Antar Bintang","Mars","Sabuk Asteroid",1],
-["Bintang pusat tata surya?","Bulan","Matahari","Sirius","Polaris",1],
-];
-let qIdx=0, score=0;
-function renderQuiz(){
-  const q=quiz[qIdx];
-  document.getElementById('quizBox').innerHTML=`<p><b>Soal ${qIdx+1}/${quiz.length}</b> - ${q[0]}</p>`+q.slice(1,5).map((opt,i)=>`<button onclick="jawab(${i})" style="display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:10px;border:none;background:#334155;color:white;cursor:pointer">${opt}</button>`).join('');
+function pindahSejarah(id,btn){
+  document.querySelectorAll('.sub-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.sub-tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
 }
-window.jawab=(i)=>{
-  if(i===quiz[qIdx][5]) score++;
-  qIdx++;
-  if(qIdx<quiz.length) renderQuiz();
-  else document.getElementById('quizBox').innerHTML=`<h3 style="text-align:center">Selesai! 🎉</h3><p style="text-align:center">Nilai lu: ${score}/${quiz.length} (${Math.round(score/quiz.length*100)})</p><button onclick="location.reload()" style="display:block;margin:10px auto;padding:10px 20px;border-radius:10px;border:none;background:#7c3aed;color:white">Ulangi Quiz</button>`;
-};
-renderQuiz();
+function togglePause(){ document.getElementById('solarBox').classList.toggle('paused'); }
+function gantiSpeed(v){
+  let base=[4,7,10,14,22,30,38,48];
+  document.querySelectorAll('.orbit').forEach((o,i)=>{
+    o.style.animationDuration = (base[i]/v)+'s';
+  });
+}
+function showPlanet(nama,desc,jarak){
+  document.getElementById('info').style.display='block';
+  document.getElementById('info-nama').innerText = nama;
+  document.getElementById('info-desc').innerText = desc;
+  document.getElementById('info-jarak').innerText = '📍 Jarak dari Matahari: ' + jarak;
+  document.getElementById('info').scrollIntoView({behavior:'smooth'});
+}
+const faktaList=[
+  "🤯 1 hari di Venus LEBIH LAMA dari 1 tahun di Venus!",
+  "😱 Kalo lu jatuh ke Jupiter, lu ga akan pernah nyampe tanah!",
+  "🪐 Saturnus itu SERINGAN itu sampe kalo ditaro di lautan raksasa, dia bakal NGAPUNG!",
+  "💨 Angin di Neptunus kecepatannya 2100 km/jam!",
+  "🌕 Bulan menjauh dari Bumi 3,8 cm tiap tahun.",
+  "☀️ Matahari itu 99,8% massa Tata Surya.",
+  "🩸 Besi di darah lu itu berasal dari ledakan bintang tua!",
+  "🔴 Olympus Mons di Mars tingginya 21 km, 2,5x Everest!",
+  "💎 Di Neptunus & Uranus, katanya hujan BERLIAN!",
+  "🛰️ Voyager 1 sinyalnya butuh 22 JAM buat sampe ke Bumi!",
+  "🌍 Bumi itu satu-satunya planet yang ga dinamain dari dewa.",
+  "😴 1 tahun di Neptunus = 165 tahun di Bumi.",
+  "☄️ Asteroid yang bikin dinosaurus punah itu sebesar Gunung Everest!",
+  "🌡️ Suhu Merkurius siang 430°C, malam -180°C.",
+  "👀 Matahari terbit di Venus dari BARAT!",
+];
+let faktaKe=0;
+function acakFakta(){
+  let i=Math.floor(Math.random()*faktaList.length);
+  document.getElementById('fakta-text').innerText=faktaList[i];
+  faktaKe++;
+  document.getElementById('fakta-count').innerText=`Udah baca ${faktaKe} fakta! Dari ${faktaList.length} fakta total.`;
+}
+
+// ===== GAME 100 LEVEL =====
+const poolGampang=[
+  ["🟠 Planet terbesar di Tata Surya?",["Mars","Jupiter","Saturnus","Neptunus"],1],
+  ["🔴 Planet yang disebut Planet Merah?",["Venus","Mars","Merkurius","Bumi"],1],
+  ["🪐 Planet yang punya cincin paling indah?",["Jupiter","Uranus","Saturnus","Neptunus"],2],
+  ["☿️ Planet terdekat dari Matahari?",["Venus","Merkurius","Bumi","Mars"],1],
+  ["💙 Planet terjauh dari Matahari?",["Uranus","Saturnus","Neptunus","Jupiter"],2],
+  ["🌍 Planet yang kita tinggali?",["Mars","Venus","Bumi","Merkurius"],2],
+  ["♀️ Planet terpanas di Tata Surya?",["Merkurius","Venus","Mars","Jupiter"],1],
+  ["🩵 Planet yang muternya miring 98 derajat?",["Neptunus","Uranus","Saturnus","Mars"],1],
+  ["☀️ Apa yang ada di tengah Tata Surya?",["Bumi","Bulan","Matahari","Jupiter"],2],
+  ["😭 Planet yang dulu planet, sekarang planet kerdil?",["Mars","Pluto","Venus","Merkurius"],1],
+  ["🌕 Apa nama satelit alami Bumi?",["Titan","Bulan","Europa","Phobos"],1],
+  ["🔴 Planet ke-4 dari Matahari?",["Bumi","Venus","Mars","Jupiter"],2],
+  ["🟠 Planet ke-5 dari Matahari?",["Saturnus","Jupiter","Mars","Uranus"],1],
+  ["💙 Planet ke-8 dari Matahari?",["Neptunus","Uranus","Saturnus","Pluto"],0],
+  ["☿️ Planet terkecil di Tata Surya?",["Venus","Merkurius","Mars","Pluto"],1],
+  ["🪐 Planet ke-6 dari Matahari?",["Jupiter","Saturnus","Uranus","Neptunus"],1],
+  ["🌍 Planet ke-3 dari Matahari?",["Venus","Mars","Bumi","Merkurius"],2],
+  ["♀️ Planet ke-2 dari Matahari?",["Merkurius","Venus","Bumi","Mars"],1],
+  ["🩵 Planet ke-7 dari Matahari?",["Neptunus","Saturnus","Uranus","Jupiter"],2],
+  ["☀️ Matahari itu apa?",["Planet","Bintang","Bulan","Komet"],1],
+];
+const poolSedang=[
+  ["Berapa jumlah planet di Tata Surya sekarang?",["7","8","9","10"],1],
+  ["Siapa yang pertama mendarat di Bulan?",["Yuri Gagarin","Neil Armstrong","Buzz Aldrin","Reid Wiseman"],1],
+  ["Tahun berapa Pluto jadi planet kerdil?",["1999","2006","2010","1969"],1],
+  ["Planet yang ditemukan lewat hitungan matematika?",["Neptunus","Uranus","Mars","Venus"],0],
+  ["Siapa yang menemukan Uranus?",["Galileo","Copernicus","William Herschel","Newton"],2],
+  ["Tata Surya terbentuk berapa miliar tahun lalu?",["1,5","2,5","4,6","10"],2],
+  ["Bintik Merah Raksasa ada di planet?",["Saturnus","Jupiter","Neptunus","Uranus"],1],
+  ["Siapa yang bilang Matahari pusat Tata Surya?",["Galileo","Copernicus","Newton","Herschel"],1],
+  ["Benda buatan manusia paling jauh dari Bumi?",["Apollo 11","Voyager 1","Artemis II","ISS"],1],
+  ["Gas yang bikin Uranus berwarna biru?",["Oksigen","Metana","Helium","Karbon"],1],
+  ["Berapa % massa Tata Surya itu Matahari?",["50%","80%","99,8%","70%"],2],
+  ["Berapa kecepatan angin di Neptunus?",["300 km/jam","800 km/jam","2100 km/jam","100 km/jam"],2],
+  ["Gunung tertinggi di Tata Surya ada di planet?",["Bumi","Mars","Venus","Jupiter"],1],
+  ["Nama gunung tertinggi di Mars?",["Everest","Olympus Mons","Fuji","Kilimanjaro"],1],
+  ["Berapa lama cahaya Matahari sampai ke Bumi?",["8 detik","8 menit","8 jam","8 hari"],1],
+  ["Bulan menjauh dari Bumi berapa cm per tahun?",["1 cm","3,8 cm","10 cm","20 cm"],1],
+  ["Planet yang bisa mengapung di air?",["Jupiter","Saturnus","Mars","Venus"],1],
+  ["Di planet mana hujan berlian?",["Mars","Neptunus","Bumi","Merkurius"],1],
+  ["1 hari di Venus lebih lama dari?",["1 jam di Venus","1 tahun di Venus","1 hari di Bumi","1 menit di Venus"],1],
+  ["Siapa yang bikin Teleskop pertama?",["Newton","Galileo","Hubble","Copernicus"],1],
+  ["Perang Dunia 2 dimulai tahun berapa?",["1914","1939","1941","1945"],1],
+  ["Negara yang menyerang Pearl Harbor?",["Jerman","Jepang","Italia","Rusia"],1],
+  ["Taktik Blitzkrieg itu dari negara mana?",["Jepang","Jerman","Amerika","Inggris"],1],
+  ["Pertempuran paling berdarah di PD2?",["Normandia","Stalingrad","Pearl Harbor","Midway"],1],
+  ["Bom atom dijatuhkan di kota mana?",["Tokyo & Osaka","Hiroshima & Nagasaki","Berlin & Munich","London & Paris"],1],
+  ["Kapan Indonesia Merdeka?",["15 Agustus 1945","17 Agustus 1945","20 Mei 1945","1 Juni 1945"],1],
+  ["Siapa pemimpin Jerman di PD2?",["Mussolini","Hitler","Stalin","Churchill"],1],
+  ["Kapan Jepang menyerah di PD2?",["15 Agustus 1945","17 Agustus 1945","8 Mei 1945","6 Juni 1944"],0],
+  ["Tanggal D-Day?",["6 Juni 1944","7 Des 1941","1 Sept 1939","30 April 1945"],0],
+  ["Organisasi dunia yang lahir setelah PD2?",["NATO","PBB","ASEAN","Uni Eropa"],1],
+];
+const poolSusah=[
+  ["Siapa yang menemukan Hukum Gravitasi?",["Galileo","Newton","Copernicus","Hubble"],1],
+  ["Teleskop yang bisa liat 13,5 miliar tahun lalu?",["Hubble","James Webb","Galileo","Voyager"],1],
+  ["Siapa yang dihukum tahanan rumah karena dukung Copernicus?",["Newton","Galileo","Hubble","Herschel"],1],
+  ["Galaksi kita namanya?",["Andromeda","Bima Sakti","Triangulum","Sombrero"],1],
+  ["Siapa yang buktikan ada miliaran galaksi lain?",["Newton","Hubble","Galileo","Copernicus"],1],
+  ["Misi yang ke Bulan tahun 2026?",["Apollo 11","Voyager 1","Artemis II","Apollo 13"],2],
+  ["Tahun berapa Apollo 11 mendarat di Bulan?",["1969","1977","1846","1781"],0],
+  ["Artemis II meluncur tanggal berapa?",["25 Feb 2026","1 April 2026","10 April 2026","1 Jan 2026"],1],
+  ["Planet yang 1 harinya 59 hari Bumi?",["Venus","Merkurius","Mars","Uranus"],1],
+  ["Siapa astronot pertama ke luar angkasa?",["Neil Armstrong","Yuri Gagarin","Buzz Aldrin","Valentina Tereshkova"],1],
+  ["Apa nama roket V-2 Jerman jadi dasar roket?",["Roket NASA","Roket Jepang","Roket Cina","Roket Inggris"],0],
+  ["Berapa lama Voyager 1 sinyalnya sampai ke Bumi?",["22 menit","22 jam","22 hari","22 detik"],1],
+  ["Siapa yang bilang Bumi itu bulat pertama kali?",["Pythagoras","Newton","Galileo","Hubble"],0],
+  ["Kapan Galileo bikin teleskop?",["1543","1609","1687","1924"],1],
+  ["Siapa yang nemu gelombang gravitasi?",["Einstein","LIGO","Hubble","Newton"],1],
+  ["Berapa jumlah bulan Jupiter?",["4","12","95","1"],2],
+  ["Apa yang bikin Matahari bersinar?",["Pembakaran batu bara","Fusi nuklir","Listrik","Magma"],1],
+  ["Planet yang punya hari terpendek?",["Bumi","Jupiter","Mars","Venus"],1],
+  ["Kapan Perang Dunia 2 berakhir?",["1943","1945","1941","1939"],1],
+  ["Siapa yang menyerang Polandia duluan di PD2?",["Jepang","Jerman","Italia","Rusia"],1],
+  ["Berapa tentara Sekutu di D-Day?",["15.000","156.000","1.500","15 juta"],1],
+  ["Kapan Hitler bunuh diri?",["30 April 1945","15 Agustus 1945","6 Juni 1944","1 Sept 1939"],0],
+  ["Apa itu Romusha?",["Kerja paksa Jepang","Tentara Jepang","Makanan Jepang","Lagu Jepang"],0],
+  ["Berapa orang tewas di PD2?",["1 juta","10 juta","70 juta","700 juta"],2],
+  ["Apa itu Blitzkrieg?",["Perang kilat","Perang laut","Perang dingin","Perang udara"],0],
+  ["Negara apa yang bertahan di Battle of Britain?",["Prancis","Inggris","Rusia","Amerika"],1],
+  ["Operasi Barbarossa itu serang siapa?",["Inggris","Uni Soviet","Amerika","Jepang"],1],
+  ["Kenapa Jerman kalah di Rusia?",["Keabisan makanan","Musim dingin","Keabisan bensin","Disergap alien"],1],
+  ["Apa dampak PD2 untuk dunia?",["Lahirnya PBB","Lahirnya HP","Lahirnya Internet","Lahirnya Mobil"],0],
+  ["Roket NASA terinspirasi dari roket negara mana?",["Jerman","Jepang","Rusia","Inggris"],0],
+];
+const poolDewa=[
+  ["Berapa suhu di Venus?",["100°C","464°C","-100°C","15°C"],1],
+  ["Berapa suhu siang di Merkurius?",["430°C","100°C","-180°C","15°C"],0],
+  ["Berapa suhu malam di Merkurius?",["0°C","-180°C","100°C","430°C"],1],
+  ["Berapa diameter Jupiter?",["12.742 km","139.820 km","6.779 km","50.724 km"],1],
+  ["Berapa jarak Bumi ke Matahari?",["57,9 Juta km","149,6 Juta km","778 Juta km","4,5 Miliar km"],1],
+  ["Berapa jarak Neptunus ke Matahari?",["2,87 Miliar km","4,50 Miliar km","1,43 Miliar km","227 Juta km"],1],
+  ["1 tahun di Neptunus = berapa tahun di Bumi?",["84 tahun","165 tahun","29 tahun","12 tahun"],1],
+  ["1 tahun di Uranus = berapa tahun di Bumi?",["84 tahun","165 tahun","29 tahun","12 tahun"],0],
+  ["1 tahun di Saturnus = berapa tahun di Bumi?",["12 tahun","29 tahun","84 tahun","165 tahun"],1],
+  ["1 tahun di Jupiter = berapa tahun di Bumi?",["12 tahun","29 tahun","84 tahun","165 tahun"],0],
+  ["Berapa suhu di Uranus?",["-195°C","-100°C","15°C","464°C"],0],
+  ["Berapa suhu di Neptunus?",["-200°C","-100°C","15°C","0°C"],0],
+  ["Berapa % Hidrogen di Nebula Matahari?",["10%","50%","98%","20%"],2],
+  ["Berapa suhu inti Matahari?",["1 Juta°C","15 Juta°C","100°C","1000°C"],1],
+  ["Berapa tahun Bintik Merah Jupiter sudah ada?",["10 tahun","100 tahun","300 tahun","1000 tahun"],2],
+  ["Berapa tinggi Olympus Mons?",["8 km","21 km","5 km","50 km"],1],
+  ["Berapa cm Bulan menjauh per tahun?",["1 cm","3,8 cm","10 cm","0,5 cm"],1],
+  ["Berapa orang tewas di Hiroshima & Nagasaki?",["2.000","20.000","200.000+","2 juta"],2],
+  ["Berapa tentara Jerman di Operasi Barbarossa?",["300 ribu","3 juta","30 ribu","30 juta"],1],
+  ["Berapa orang tewas di Stalingrad?",["200 ribu","2 juta","20 ribu","20 juta"],1],
+];
+let gLevel=1, gSkor=0, gNyawa=3, gStreak=0, gSoalSekarang=null, gMain=false;
+function getRank(l){
+  if(l>=81) return "👑 DEWA ALAM SEMESTA";
+  if(l>=51) return "🔴 SEPUH";
+  if(l>=21) return "🟡 PRO";
+  return "🌱 PEMULA";
+}
+function getPool(l){
+  if(l<=20) return poolGampang;
+  if(l<=50) return poolSedang;
+  if(l<=80) return poolSusah;
+  return poolDewa;
+}
+function mulaiGame(){ gLevel=1; gSkor=0; gNyawa=3; gStreak=0; gMain=true; tampilGame(); }
+function lanjutLevel(){ gLevel=50; gSkor=500; gNyawa=3; gStreak=0; gMain=true; tampilGame(); }
+function tampilGame(){
+  if(!gMain) return;
+  if(gNyawa<=0){
+    document.getElementById('game-soal').innerText=`💀 GAME OVER di Level ${gLevel}! Skor: ${gSkor}`;
+    document.getElementById('game-opts').innerHTML="";
+    document.getElementById('game-msg').innerText=`Lu sampe Level ${gLevel}! ${gLevel>=50?'GG SEPUH! 🔥':'Coba lagi, pasti bisa lebih jauh!'}`;
+    return;
+  }
+  if(gLevel>100){
+    document.getElementById('game-soal').innerText=`👑 LU TAMAT! DEWA ALAM SEMESTA!`;
+    document.getElementById('game-opts').innerHTML="";
+    document.getElementById('game-msg').innerText=`🏆 SKOR AKHIR: ${gSkor} | Lu udah kalahin 100 LEVEL! Screenshot & pamerin ke temen lu!`;
+    document.getElementById('game-progress').style.width='100%';
+    return;
+  }
+  let pool=getPool(gLevel);
+  let s=pool[Math.floor(Math.random()*pool.length)];
+  gSoalSekarang=s;
+  document.getElementById('game-level').innerText=`LEVEL ${gLevel} / 100`;
+  document.getElementById('game-rank').innerText=`RANK: ${getRank(gLevel)}`;
+  document.getElementById('game-stat').innerText=`Skor: ${gSkor} | Nyawa: ${"❤️".repeat(gNyawa)} | Streak: 🔥${gStreak}`;
+  document.getElementById('game-progress').style.width=gLevel+'%';
+  document.getElementById('game-soal').innerText=s[0];
+  document.getElementById('game-msg').innerText="";
+  document.getElementById('game-opts').innerHTML=s[1].map((o,i)=>`<button onclick="jawabGame(${i},this)">${o}</button>`).join('');
+}
+function jawabGame(pilih,btn){
+  if(!gMain) return;
+  let s=gSoalSekarang;
+  let poin = gLevel<=20?10 : gLevel<=50?20 : gLevel<=80?30 : 50;
+  if(pilih===s[2]){
+    gSkor+=poin; gStreak++;
+    btn.classList.add('benar');
+    document.getElementById('game-msg').innerText=`✅ BENAR! +${poin} poin! Streak 🔥${gStreak}`;
+    if(gStreak>=5){ gNyawa=Math.min(3,gNyawa+1); document.getElementById('game-msg').innerText+=` | +1 NYAWA! ❤️`; gStreak=0; }
+  } else {
+    gNyawa--; gStreak=0;
+    btn.classList.add('salah');
+    document.getElementById('game-msg').innerText=`❌ SALAH! Jawabannya: ${s[1][s[2]]} | Nyawa -1!`;
+  }
+  document.querySelectorAll('#game-opts button').forEach(b=>b.disabled=true);
+  setTimeout(()=>{ gLevel++; tampilGame(); },1100);
+}
+// QUIZ 36
+const soalQuiz = [
+  ["Planet terdekat dari Matahari?","Merkurius","Venus","Bumi","Mars",0],
+  ["Planet terpanas di Tata Surya?","Mars","Venus","Merkurius","Jupiter",1],
+  ["Planet terbesar di Tata Surya?","Saturnus","Neptunus","Jupiter","Bumi",2],
+  ["Planet yang punya cincin paling indah?","Jupiter","Saturnus","Uranus","Mars",1],
+  ["Berapa jumlah planet di Tata Surya sekarang?","7","8","9","10",1],
+  ["Siapa yang pertama mendarat di Bulan?","Yuri Gagarin","Neil Armstrong","Buzz Aldrin","Reid Wiseman",1],
+  ["Tahun berapa Pluto jadi planet kerdil?","1999","2006","2010","1969",1],
+  ["Planet yang ditemukan lewat hitungan matematika?","Neptunus","Uranus","Mars","Venus",0],
+  ["Planet yang berputar miring 98 derajat?","Neptunus","Uranus","Saturnus","Merkurius",1],
+  ["Siapa yang menemukan Uranus?","Galileo","Copernicus","William Herschel","Newton",2],
+  ["Tata Surya terbentuk berapa miliar tahun lalu?","1,5","2,5","4,6","10",2],
+  ["Misi yang mengirim manusia mengelilingi Bulan tahun 2026?","Apollo 11","Voyager 1","Artemis II","Apollo 13",2],
+  ["Planet Merah julukan untuk?","Venus","Mars","Jupiter","Merkurius",1],
+  ["Bintik Merah Raksasa ada di planet?","Saturnus","Jupiter","Neptunus","Uranus",1],
+  ["Siapa yang bilang Matahari pusat Tata Surya?","Galileo","Copernicus","Newton","Herschel",1],
+  ["Benda buatan manusia paling jauh dari Bumi?","Apollo 11","Voyager 1","Artemis II","ISS",1],
+  ["Planet yang 1 harinya 59 hari Bumi?","Venus","Merkurius","Mars","Uranus",1],
+  ["Gas yang bikin Uranus berwarna biru?","Oksigen","Metana","Helium","Karbon",1],
+  ["Tahun berapa Apollo 11 mendarat di Bulan?","1969","1977","1846","1781",0],
+  ["Artemis II meluncur tanggal berapa?","25 Feb 2026","1 April 2026","10 April 2026","1 Jan 2026",1],
+  ["Siapa yang menemukan Hukum Gravitasi?","Galileo","Newton","Copernicus","Hubble",1],
+  ["Teleskop yang bisa liat 13,5 miliar tahun lalu?","Hubble","James Webb","Galileo","Voyager",1],
+  ["Siapa yang dihukum tahanan rumah karena dukung Copernicus?","Newton","Galileo","Hubble","Herschel",1],
+  ["Galaksi kita namanya?","Andromeda","Bima Sakti","Triangulum","Sombrero",1],
+  ["Siapa yang buktikan ada miliaran galaksi lain?","Newton","Hubble","Galileo","Copernicus",1],
+  ["Perang Dunia 2 dimulai tahun berapa?","1914","1939","1941","1945",1],
+  ["Negara yang menyerang Pearl Harbor?","Jerman","Jepang","Italia","Rusia",1],
+  ["Operasi Blitzkrieg itu taktik negara mana?","Jepang","Jerman","Amerika","Inggris",1],
+  ["Pertempuran paling berdarah di PD2?","Normandia","Stalingrad","Pearl Harbor","Midway",1],
+  ["Tanggal berapa D-Day / Pendaratan Normandia?","6 Juni 1944","7 Des 1941","1 Sept 1939","30 April 1945",0],
+  ["Bom atom dijatuhkan di kota mana?","Tokyo & Osaka","Hiroshima & Nagasaki","Berlin & Munich","London & Paris",1],
+  ["Kapan Jepang menyerah di PD2?","15 Agustus 1945","17 Agustus 1945","8 Mei 1945","6 Juni 1944",0],
+  ["Kapan Indonesia Merdeka?","15 Agustus 1945","17 Agustus 1945","20 Mei 1945","1 Juni 1945",1],
+  ["Siapa pemimpin Jerman di PD2?","Mussolini","Hitler","Stalin","Churchill",1],
+  ["Roket V-2 Jerman jadi dasar roket apa?","Roket NASA","Roket Jepang","Roket Cina","Roket Inggris",0],
+  ["Organisasi dunia yang lahir setelah PD2?","NATO","PBB","ASEAN","Uni Eropa",1],
+];
+let htmlQ = "";
+soalQuiz.forEach((s,i)=>{
+  htmlQ += `<div class="soal"><b>${i+1}. ${s[0]}</b>`;
+  for(let j=1;j<=4;j++){ htmlQ += `<label><input type="radio" name="q${i}" value="${j-1}"> ${s[j]}</label>`; }
+  htmlQ += `</div>`;
+});
+document.getElementById('quiz-list').innerHTML = htmlQ;
+function cekQuiz(){
+  let benar=0;
+  soalQuiz.forEach((s,i)=>{
+    let pilih=document.querySelector(`input[name="q${i}"]:checked`);
+    if(pilih && parseInt(pilih.value)===s[5]) benar++;
+  });
+  let nilai = Math.round(benar/36*100);
+  document.getElementById('hasil-quiz').innerText = `✅ Benar ${benar}/36 | Nilai: ${nilai}/100 ${nilai>=80?'🏆 SEPUH SEJARAH & ASTRONOMI!':nilai>=60?'🔥 Lumayan!':'📚 Belajar Lagi Yuk!'}`;
+  document.getElementById('hasil-quiz').scrollIntoView({behavior:'smooth'});
+}
 </script>
 </body>
 </html>
