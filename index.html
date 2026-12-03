@@ -335,7 +335,7 @@ let idxCepet=0,skorCepet=0,timerCepet=null,sisaWaktu=10;
 function mulaiCepet(){skorCepet=0;idxCepet=0;sisaWaktu=10;document.getElementById('skorCepet').innerText='0';document.getElementById('hasilCepet').innerText='';tampilCepet();clearInterval(timerCepet);timerCepet=setInterval(()=>{sisaWaktu--;document.getElementById('waktuCepet').innerText=sisaWaktu;if(sisaWaktu<=0){clearInterval(timerCepet);document.getElementById('soalCepet').innerText='⏰ HABIS!';document.getElementById('jawabanCepet').innerHTML='';document.getElementById('hasilCepet').innerText='Skor: '+skorCepet;}},1000);}
 function tampilCepet(){if(idxCepet>=soalCepetList.length){clearInterval(timerCepet);document.getElementById('soalCepet').innerText='🏆 SELESAI!';document.getElementById('jawabanCepet').innerHTML='';document.getElementById('hasilCepet').innerText='Skor: '+skorCepet+' / 6!';return;}let t=soalCepetList[idxCepet];document.getElementById('soalCepet').innerText=(idxCepet+1)+'. '+t.q;document.getElementById('jawabanCepet').innerHTML=t.a.map((j,k)=>`<button class="quiz-btn" onclick="jawabCepet(${k})">${j}</button>`).join('');}
 function jawabCepet(k){let t=soalCepetList[idxCepet];if(k===t.b){skorCepet++;document.getElementById('skorCepet').innerText=skorCepet;}idxCepet++;tampilCepet();}
-<!-- BOT UNLIMITED - WIKIPEDIA -->
+</script><!-- BOT UNLIMITED - WIKIPEDIA -->
 <div class="card">
 <h2>🤖 BOT AstroVerse UNLIMITED!</h2>
 <p>Tanya APA AJA! Contoh: astronomi,sejarah,ilmuwan,sains dll</p>
@@ -379,5 +379,4 @@ j = "Waduh, ga ketemu tuh! Coba ketik kata lain
 }catch(e){ j = "Internet lu lagi lemot / error! Coba lagi!"; }
 chat.innerHTML=chat.innerHTML.replace(`<p><b>🤖 BOT:</b> Lagi nyari... ⏳</p>`, `<p><b>🤖 BOT:</b> ${j}</p>`);
 chat.scrollTop=chat.scrollHeight;}
-</script>
 </script></body></html>  
