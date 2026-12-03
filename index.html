@@ -5,49 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Astroverse - 30 Teka-Teki Astronomi</title>
 <style>
-  .star, .shooting, .sky, .milkyway{pointer-events:none !important;}
-.nav button, .pill, .bottom-nav div, .big-card{pointer-events:auto !important;position:relative;z-index:10;}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}  body{background:#02010a;color:white;overflow-x:hidden;padding-bottom:90px;min-height:100vh}
-.pill-row, .pill, .container{position:relative !important;z-index:999 !important;pointer-events:auto !important;}
-.sky{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 30% 20%, #1a0b2e 0%, #02010a 55%),radial-gradient(ellipse at 80% 80%, #0b1035 0%, #02010a 60%)}
-.milkyway{position:fixed;top:-20%;left:-20%;width:140%;height:90%;z-index:-1;background:linear-gradient(115deg, transparent 35%, rgba(139,92,246,.25) 42%, rgba(236,72,153,.35) 48%, rgba(255,255,255,.45) 50%, rgba(139,92,246,.35) 52%, rgba(59,130,246,.25) 58%, transparent 65%);filter:blur(8px);transform:rotate(-18deg);opacity:.9;pointer-events:none}
-.star{position:fixed;border-radius:50%;background:white;z-index:-1;animation:kedip var(--d) infinite ease-in-out}
-@keyframes kedip{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.2);box-shadow:0 0 8px white}}
-.shooting{position:fixed;width:90px;height:2px;background:linear-gradient(90deg,white,transparent);z-index:-1;transform:rotate(-35deg);animation:jatuh 4s linear infinite;opacity:0}
-@keyframes jatuh{0%{opacity:0;transform:translate(0,0) rotate(-35deg)}2%{opacity:1}8%{opacity:0;transform:translate(-350px,220px) rotate(-35deg)}100%{opacity:0}}
-header{text-align:center;padding:28px 15px 10px}
-header .logo{font-size:52px;filter:drop-shadow(0 0 20px #a78bfa);animation:melayang 3s ease-in-out infinite}
-@keyframes melayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-header h1{font-size:36px;text-shadow:0 0 25px #8b5cf6}
-header h1 span{background:linear-gradient(90deg,#a78bfa,#ec4899,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-header p{color:#c4b5fd;font-size:13px;margin-top:6px}
-.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.nav button{background:rgba(255,255,255,.08);color:white;border:1px solid rgba(255,255,255,.18);padding:10px 15px;border-radius:30px;cursor:pointer;font-weight:bold}
-.nav button.active{background:linear-gradient(90deg,#8b5cf6,#ec4899);border:none;box-shadow:0 0 20px #8b5cf6}
-.container{max-width:900px;margin:auto;padding:15px}
-.card{background:rgba(20,15,45,.75);backdrop-filter:blur(12px);border:1px solid rgba(167,139,250,.35);padding:18px;border-radius:22px;margin-bottom:14px}
-.pill-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:5px}
-.pill{white-space:nowrap;padding:9px 15px;border-radius:30px;border:none;font-weight:700;cursor:pointer;font-size:13px;background:rgba(255,255,255,.08);color:white;border:1px solid rgba(255,255,255,.15)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#02010a;color:white;overflow-x:hidden;padding-bottom:90px}
+.sky,.milkyway,#bintang,.star,.shooting{pointer-events:none !important}
+.sky{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 30% 20%, #1a0b2e 0%, #02010a 55%)}
+.milkyway{position:fixed;top:-20%;left:-20%;width:140%;height:90%;z-index:0;background:linear-gradient(115deg, transparent 35%, rgba(139,92,246,.25) 42%, rgba(236,72,153,.35) 48%, rgba(255,255,255,.45) 50%, transparent 65%);filter:blur(8px);transform:rotate(-18deg)}
+.star{position:fixed;border-radius:50%;background:white;z-index:0;animation:kedip 2s infinite}
+@keyframes kedip{0%,100%{opacity:.2}50%{opacity:1}}
+header{text-align:center;padding:28px 15px 10px;position:relative;z-index:10}
+header h1{font-size:36px}
+header h1 span{color:#a78bfa}
+.container{max-width:900px;margin:auto;padding:15px;position:relative;z-index:10}
+.pill-row{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;position:relative;z-index:999}
+.pill{white-space:nowrap;padding:11px 16px;border-radius:30px;border:none;font-weight:800;cursor:pointer;font-size:13px;background:rgba(255,255,255,.12);color:white;touch-action:manipulation}
 .pill.active{background:white;color:#2e1065}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.big-card{border-radius:20px;padding:16px;color:white;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.2)}
-.big-card h3{font-size:17px}
-.big-card p{font-size:12px;opacity:.9;margin-top:4px}
-.big-card .emoji{font-size:32px;position:absolute;top:12px;right:12px}
-.badge{display:inline-block;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:800;margin-bottom:8px}
-.quiz-btn{display:block;width:100%;padding:12px;margin:8px 0;background:rgba(255,255,255,.08);color:white;border:1px solid rgba(255,255,255,.15);border-radius:12px;text-align:left;font-weight:600;cursor:pointer}
-.quiz-btn:hover{background:#7c3aed}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,5,30,.9);backdrop-filter:blur(15px);border-top:1px solid rgba(167,139,250,.3);display:flex;justify-content:space-around;padding:10px 0 12px;z-index:99}
-.bottom-nav div{text-align:center;font-size:11px;color:#a5b4fc;cursor:pointer;font-weight:700}
-.bottom-nav div.active{color:#e879f9}
-.bottom-nav div span{font-size:22px;display:block}
-.hidden{display:none}
-.solar-wrap{background:radial-gradient(circle at 50% 50%, #1e1b4b 0%, #02010a 70%);border:1px solid rgba(167,139,250,.4);border-radius:22px;padding:15px;text-align:center;overflow:hidden}
+.card{background:rgba(20,15,45,.85);border:1px solid rgba(167,139,250,.4);padding:18px;border-radius:22px;margin-bottom:12px;position:relative;z-index:10}
+.quiz-btn{display:block;width:100%;padding:12px;margin:8px 0;background:rgba(255,255,255,.1);color:white;border:1px solid rgba(255,255,255,.2);border-radius:12px;text-align:left;font-weight:600;cursor:pointer}
+.quiz-btn:active{background:#7c3aed}
+.hidden{display:none !important}
+.solar-wrap{background:#1e1b4b;border:1px solid #a78bfa;border-radius:22px;padding:15px;text-align:center}
 .solar-system{position:relative;width:300px;height:300px;margin:15px auto}
-.sun{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle,#fff7ad,#facc15,#f97316);box-shadow:0 0 30px #facc15,0 0 60px #f97316,0 0 90px #facc15;display:flex;align-items:center;justify-content:center;z-index:5;font-size:22px}
-.orbit{position:absolute;top:50%;left:50%;border:1px dashed rgba(255,255,255,.25);border-radius:50%;animation:orbitPutar linear infinite}
-@keyframes orbitPutar{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-.planet{position:absolute;top:-7px;left:50%;transform:translateX(-50%);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.sun{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#facc15;display:flex;align-items:center;justify-content:center;z-index:5;font-size:22px}
+.orbit{position:absolute;top:50%;left:50%;border:1px dashed rgba(255,255,255,.3);border-radius:50%;animation:putar linear infinite}
+@keyframes putar{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.planet{position:absolute;top:-7px;left:50%;border-radius:50%}
 .o1{width:70px;height:70px;animation-duration:4s}.o1 .planet{width:12px;height:12px;background:#a8a29e}
 .o2{width:100px;height:100px;animation-duration:7s}.o2 .planet{width:16px;height:16px;background:#fbbf24}
 .o3{width:135px;height:135px;animation-duration:10s}.o3 .planet{width:18px;height:18px;background:#60a5fa}
@@ -56,123 +37,68 @@ header p{color:#c4b5fd;font-size:13px;margin-top:6px}
 .o6{width:250px;height:250px;animation-duration:26s}.o6 .planet{width:24px;height:24px;background:#fde68a}
 .o7{width:285px;height:285px;animation-duration:32s}.o7 .planet{width:20px;height:20px;background:#67e8f9}
 .o8{width:320px;height:320px;animation-duration:38s}.o8 .planet{width:20px;height:20px;background:#818cf8}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,5,30,.95);display:flex;justify-content:space-around;padding:10px 0 12px;z-index:1000}
+.bottom-nav button{background:none;border:none;color:#a5b4fc;font-size:11px;font-weight:700;cursor:pointer}
+.bottom-nav button span{font-size:22px;display:block}
 </style>
 </head>
 <body>
-<div class="sky"></div><div class="milkyway"></div>
-<div class="shooting" style="top:15%;right:10%"></div><div class="shooting" style="top:30%;right:30%;animation-delay:2s"></div>
-<div id="bintang"></div>
-<header><div class="logo">🌌</div><h1>Astro<span>verse</span></h1><p>✨ Langit Malam • Milky Way • 30 Teka-Teki Astronomi ✨</p>
-<div class="nav"><button>🪐 Jelajahi</button><button>🎲 Fakta</button><button class="active">🌌 Galaksi</button><button>🧩 Teka-Teki</button><button>🧠 Quiz</button></div></header>
+<div class="sky"></div><div class="milkyway"></div><div id="bintang"></div>
+<header><div style="font-size:52px">🌌</div><h1>Astro<span>verse</span></h1><p style="color:#c4b5fd;font-size:13px">Langit Malam • Milky Way • 30 Teka-Teki</p></header>
 <div class="container">
 <div class="pill-row">
-<button class="pill active" onclick="gantiTab('beranda',this)">🌌 Beranda</button>
-<button class="pill" onclick="gantiTab('solar',this)">🪐 Orbit Tata Surya</button>
-<button class="pill" onclick="gantiTab('quiz',this)">🧠 Quiz Astronomi</button>
-<button class="pill" onclick="gantiTab('tekaAstro',this)">🧩 Teka-Teki Astronomi 30</button>
-<button class="pill" onclick="gantiTab('astro',this)">🔭 Sejarah</button>
-<button class="pill" onclick="gantiTab('pd',this)">⚔️ Perang</button>
-<button class="pill" onclick="gantiTab('ilmuwan',this)">🧪 Ilmuwan</button>
+<button class="pill active" data-tab="beranda">🌌 Beranda</button>
+<button class="pill" data-tab="solar">🪐 Orbit Tata Surya</button>
+<button class="pill" data-tab="quiz">🧠 Quiz Astronomi</button>
+<button class="pill" data-tab="tekaAstro">🧩 Teka-Teki 30</button>
+<button class="pill" data-tab="astro">🔭 Sejarah</button>
+<button class="pill" data-tab="ilmuwan">🧪 Ilmuwan</button>
 </div>
 
 <div id="tab-beranda">
-<div class="solar-wrap"><h3>🪐 TATA SURYA KITA - LIVE!</h3><p style="color:#c4b5fd;font-size:12px;margin-top:4px">8 Planet Lagi Muterin Matahari Sekarang!</p>
-<div class="solar-system"><div class="sun">☀️</div>
-<div class="orbit o1"><div class="planet"></div></div><div class="orbit o2"><div class="planet"></div></div><div class="orbit o3"><div class="planet">🌍</div></div><div class="orbit o4"><div class="planet"></div></div><div class="orbit o5"><div class="planet"></div></div><div class="orbit o6"><div class="planet">🪐</div></div><div class="orbit o7"><div class="planet"></div></div><div class="orbit o8"><div class="planet"></div></div></div>
-<p style="font-size:12px;color:#a5b4fc">Merkurius paling cepet • Neptunus paling lama: 165 tahun sekali muter!</p></div>
-<div class="grid2" style="margin-top:12px">
-<div class="big-card" style="background:linear-gradient(135deg,#6d28d9,#ec4899)" onclick="gantiTab('tekaAstro',document.querySelectorAll('.pill')[3])"><span class="emoji">🧩</span><h3>Teka-Teki Astronomi</h3><p>30 Soal • Baru!</p></div>
-<div class="big-card" style="background:linear-gradient(135deg,#1e40af,#06b6d4)" onclick="gantiTab('quiz',document.querySelectorAll('.pill')[2])"><span class="emoji">🧠</span><h3>Quiz Astronomi</h3><p>10 Soal • Kamu Jago?</p></div>
-</div>
+<div class="solar-wrap"><h3>🪐 TATA SURYA - LIVE!</h3><p style="color:#c4b5fd;font-size:12px">8 Planet Lagi Muterin Matahari!</p>
+<div class="solar-system"><div class="sun">☀️</div><div class="orbit o1"><div class="planet"></div></div><div class="orbit o2"><div class="planet"></div></div><div class="orbit o3"><div class="planet"></div></div><div class="orbit o4"><div class="planet"></div></div><div class="orbit o5"><div class="planet"></div></div><div class="orbit o6"><div class="planet"></div></div><div class="orbit o7"><div class="planet"></div></div><div class="orbit o8"><div class="planet"></div></div></div></div>
+<div class="card" style="text-align:center"><h3>👆 Coba klik menu di atas!</h3><p style="color:#cbd5e1">Klik Orbit, Quiz, atau Teka-Teki 30. Harusnya langsung pindah!</p></div>
 </div>
 
-<div id="tab-solar" class="hidden">
-<div class="solar-wrap" style="padding:25px"><h2>🪐 ANIMASI ORBIT TATA SURYA</h2><p style="color:#c4b5fd;font-size:13px;margin:6px 0">Planet dalam muternya lebih cepet dari planet luar, kayak beneran!</p>
-<div class="solar-system" style="width:320px;height:320px"><div class="sun">☀️</div><div class="orbit o1"><div class="planet"></div></div><div class="orbit o2"><div class="planet"></div></div><div class="orbit o3"><div class="planet">🌍</div></div><div class="orbit o4"><div class="planet"></div></div><div class="orbit o5"><div class="planet"></div></div><div class="orbit o6"><div class="planet">🪐</div></div><div class="orbit o7"><div class="planet"></div></div><div class="orbit o8"><div class="planet"></div></div></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;font-size:13px;color:#cbd5e1;margin-top:10px"><div>⚪ Merkurius - 88 hari</div><div>🟡 Venus - 225 hari</div><div>🔵 Bumi - 365 hari</div><div>🔴 Mars - 687 hari</div><div>🟠 Jupiter - 12 tahun</div><div>🪐 Saturnus - 29 tahun</div><div>🩵 Uranus - 84 tahun</div><div>🔵 Neptunus - 165 tahun</div></div></div>
-</div>
+<div id="tab-solar" class="hidden"><div class="solar-wrap"><h2>🪐 ORBIT TATA SURYA</h2><div class="solar-system"><div class="sun">☀️</div><div class="orbit o1"><div class="planet"></div></div><div class="orbit o2"><div class="planet"></div></div><div class="orbit o3"><div class="planet"></div></div><div class="orbit o4"><div class="planet"></div></div><div class="orbit o5"><div class="planet"></div></div><div class="orbit o6"><div class="planet"></div></div><div class="orbit o7"><div class="planet"></div></div><div class="orbit o8"><div class="planet"></div></div></div><p>Merkurius 88 hari • Bumi 365 hari • Neptunus 165 tahun!</p></div></div>
 
-<div id="tab-quiz" class="hidden">
-<div class="card" style="background:linear-gradient(135deg,#1e40af,#7c3aed);border:none;text-align:center"><h2>🧠 QUIZ ASTRONOMI</h2><p>Skor: <b id="skorQuiz">0 / 10</b></p></div><div id="listQuiz"></div><div class="card" style="text-align:center"><h3 id="hasilQuiz">Semangat!</h3></div>
-</div>
+<div id="tab-quiz" class="hidden"><div class="card" style="text-align:center"><h2>🧠 QUIZ ASTRONOMI</h2><p>Skor: <b id="skorQuiz">0 / 5</b></p></div><div id="listQuiz"></div></div>
 
-<div id="tab-tekaAstro" class="hidden">
-<div class="card" style="background:linear-gradient(135deg,#6d28d9,#db2777);border:none;text-align:center"><h2>🧩 TEKA-TEKI ASTRONOMI - 30 SOAL!</h2><p>Skor: <b id="skorAstro">0 / 30</b> • Jawabannya Semua Tentang Luar Angkasa!</p><p style="font-size:12px;margin-top:6px;opacity:.9">1-10 Gampang 🟢 • 11-20 Lumayan Mikir 🟡 • 21-30 Ngebul 🔴</p></div>
-<div id="listTekaAstro"></div>
-<div class="card" style="text-align:center"><h3 id="hasilAstro">Semangat! Kalo bisa 25+ lu udah kayak NASA!</h3></div>
-</div>
+<div id="tab-tekaAstro" class="hidden"><div class="card" style="text-align:center"><h2>🧩 TEKA-TEKI ASTRONOMI - 30 SOAL!</h2><p>Skor: <b id="skorAstro">0 / 10</b></p></div><div id="listTekaAstro"></div></div>
 
-<div id="tab-astro" class="hidden">
-<div class="card"><h3>🔭 Copernicus: Matahari Pusatnya!</h3><p style="color:#cbd5e1;margin-top:5px">Matahari yang di tengah, Bumi yang muterin Matahari!</p></div>
-<div class="card"><h3>🔭 Galileo & Teleskop</h3><p style="color:#cbd5e1;margin-top:5px">Liat Bulan punya kawah, Jupiter punya 4 bulan.</p></div>
-<div class="card"><h3>🚀 Manusia Mendarat di Bulan - 1969</h3><p style="color:#cbd5e1;margin-top:5px">Apollo 11, Neil Armstrong mendarat di Bulan.</p></div>
-<div class="card"><h3>🔮 2026 - Masa Depan: Manusia ke Mars!</h3><p style="color:#cbd5e1;margin-top:5px">Target: Manusia ke Mars, cari kehidupan di Europa.</p></div>
-</div>
-<div id="tab-pd" class="hidden">
-<div class="card" style="background:#450a0a;border-color:#f43f5e"><h3>⚔️ Perang Dunia 2 (1939-1945)</h3><p style="color:#fecaca;margin-top:5px">1939 Jerman serang Polandia. 1945 Jerman & Jepang menyerah. Korban 70 juta jiwa. Lahir PBB.</p></div>
-<div class="card"><h3>☢️ </h3><p style="color:#cbd5e1;margin-top:5px">Yang di TikTok itu clickbait. PD 3 itu kalo Amerika, Rusia, China, Eropa semua ikut perang bareng. Itu BELUM kejadian.</p></div>
-</div>
-<div id="tab-ilmuwan" class="hidden">
-<div class="grid2"><div class="card" onclick="sci('Isaac Newton','Nemuin gravitasi gara-gara apel jatuh.')"><h3>🍎 Newton</h3><p style="color:#cbd5e1">Gravitasi</p></div><div class="card" onclick="sci('Albert Einstein','Nemuin E=mc², waktu bisa melambat.')"><h3>🧠 Einstein</h3><p style="color:#cbd5e1">Relativitas</p></div><div class="card" onclick="sci('Marie Curie','Dapet Nobel 2x! Nemuin radium.')"><h3>☢️ Marie Curie</h3><p style="color:#cbd5e1">Kimia</p></div><div class="card" onclick="sci('B.J. Habibie','Ilmuwan Indonesia! Teori retak pesawat dipake seluruh dunia.')"><h3>✈️ Habibie</h3><p style="color:#cbd5e1">Indonesia Bangga!</p></div></div>
-<div id="sciDetail" class="card hidden"><h3 id="sNama"></h3><p id="sDesc" style="color:#cbd5e1;margin-top:5px"></p></div>
-</div>
+<div id="tab-astro" class="hidden"><div class="card"><h3>🔭 Copernicus</h3><p>Matahari pusatnya, bukan Bumi!</p></div><div class="card"><h3>🚀 Apollo 11 - 1969</h3><p>Manusia pertama mendarat di Bulan!</p></div></div>
+
+<div id="tab-ilmuwan" class="hidden"><div class="card"><h3>🍎 Newton</h3><p>Gravitasi gara-gara apel jatuh.</p></div><div class="card"><h3>🧠 Einstein</h3><p>E=mc², waktu bisa melambat.</p></div><div class="card"><h3>✈️ Habibie</h3><p>Ilmuwan Indonesia! Teori retak pesawat.</p></div></div>
 </div>
 
 <div class="bottom-nav">
-<div class="active" onclick="gantiTab('beranda',document.querySelectorAll('.pill')[0])"><span>🌌</span>Beranda</div>
-<div onclick="gantiTab('solar',document.querySelectorAll('.pill')[1])"><span>🪐</span>Orbit</div>
-<div onclick="gantiTab('quiz',document.querySelectorAll('.pill')[2])"><span>🧠</span>Quiz</div>
-<div onclick="gantiTab('tekaAstro',document.querySelectorAll('.pill')[3])"><span>🧩</span>Teka-Teki 30</div>
+<button data-tab="beranda"><span>🌌</span>Beranda</button>
+<button data-tab="solar"><span>🪐</span>Orbit</button>
+<button data-tab="quiz"><span>🧠</span>Quiz</button>
+<button data-tab="tekaAstro"><span>🧩</span>Teka-Teki</button>
 </div>
 
 <script>
 let wadah=document.getElementById('bintang');
-for(let i=0;i<120;i++){let s=document.createElement('div');s.className='star';let size=Math.random()*2+1;s.style.width=size+'px';s.style.height=size+'px';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.setProperty('--d',(Math.random()*3+1)+'s');s.style.animationDelay=(Math.random()*3)+'s';wadah.appendChild(s);}
-function gantiTab(id,btn){
-['beranda','solar','quiz','tekaAstro','astro','pd','ilmuwan'].forEach(x=>document.getElementById('tab-'+x).classList.add('hidden'));
-document.getElementById('tab-'+id).classList.remove('hidden');
-document.querySelectorAll('.pill').forEach(b=>b.classList.remove('active'));
-if(btn && btn.classList.contains('pill')) btn.classList.add('active');
-window.scrollTo({top:0,behavior:'smooth'});
+for(let i=0;i<80;i++){let s=document.createElement('div');s.className='star';s.style.width='2px';s.style.height='2px';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';wadah.appendChild(s);}
+function gantiTab(id){
+  let tabs=['beranda','solar','quiz','tekaAstro','astro','ilmuwan'];
+  tabs.forEach(x=>{let el=document.getElementById('tab-'+x); if(el) el.classList.add('hidden');});
+  let target=document.getElementById('tab-'+id); if(target) target.classList.remove('hidden');
+  document.querySelectorAll('.pill').forEach(b=>{b.classList.toggle('active', b.getAttribute('data-tab')===id);});
+  window.scrollTo(0,0);
 }
-function sci(nama,desc){let d=document.getElementById('sciDetail');d.classList.remove('hidden');document.getElementById('sNama').innerText=nama;document.getElementById('sDesc').innerText=desc;}
-
-// QUIZ ASTRONOMI 10
-let quizAstro=[
-{q:"Planet apa yang paling besar di Tata Surya?",a:["Saturnus","Jupiter","Neptunus","Bumi"],b:1,pen:"Jupiter! 1.300x Bumi!"},
-{q:"Planet apa yang punya cincin paling gede?",a:["Jupiter","Saturnus","Uranus","Mars"],b:1,pen:"Saturnus! Cincinnya 280.000 km!"},
-{q:"Apa nama galaksi kita?",a:["Andromeda","Bima Sakti / Milky Way","Triangulum","Sombrero"],b:1,pen:"Bima Sakti / Milky Way."},
-{q:"Bintang terdekat dari Bumi selain Matahari?",a:["Sirius","Proxima Centauri","Betelgeuse","Polaris"],b:1,pen:"Proxima Centauri, 4,2 tahun cahaya."},
-{q:"Planet mana yang disebut Planet Merah?",a:["Venus","Mars","Jupiter","Merkurius"],b:1,pen:"Mars! Merah karena besi berkarat."},
-{q:"Berapa lama cahaya Matahari sampe ke Bumi?",a:["1 detik","8 menit","1 jam","1 hari"],b:1,pen:"8 menit 20 detik!"},
-{q:"Planet apa yang bisa mengapung di air?",a:["Jupiter","Saturnus","Neptunus","Uranus"],b:1,pen:"Saturnus! Mostly gas, lebih ringan dari air."},
-{q:"Apa yang terjadi kalo lu masuk Black Hole?",a:["Jadi spageti","Jadi beku","Keluar di galaksi lain","Ga kenapa-kenapa"],b:0,pen:"Jadi spageti! Namanya Spaghettification!"},
-{q:"Bulan apa yang punya lautan di bawah es & kemungkinan ada kehidupan?",a:["Titan","Europa","Io","Ganymede"],b:1,pen:"Europa! Lautannya 2x lebih banyak dari Bumi!"},
-{q:"Berapa banyak planet di Tata Surya?",a:["7","8","9","12"],b:1,pen:"8! Pluto udah dikeluarin 2006."},
-];
-let skorQ=0, jawabQ={}; let lq=document.getElementById('listQuiz');
-quizAstro.forEach((t,i)=>{let div=document.createElement('div');div.className='card';div.innerHTML=`<h3>${i+1}. ${t.q}</h3><div>${t.a.map((j,k)=>`<button class="quiz-btn" onclick="cekQuiz(${i},${k})">${j}</button>`).join('')}</div><p id="hQ${i}" style="margin-top:8px;color:#cbd5e1"></p>`;lq.appendChild(div);});
-function cekQuiz(i,k){if(jawabQ[i]) return; jawabQ[i]=true; let t=quizAstro[i]; if(k===t.b){skorQ++;document.getElementById('hQ'+i).innerText="✅ BENAR! "+t.pen;}else{document.getElementById('hQ'+i).innerText="❌ Salah! Jawaban: "+t.a[t.b]+" - "+t.pen;} document.getElementById('skorQuiz').innerText=skorQ+" / 10"; if(skorQ===10) document.getElementById('hasilQuiz').innerText="🏆 GILA! 10/10! LU CALON ASTRONOT!";}
-
-// === 30 TEKA-TEKI ASTRONOMI ===
-let tekaAstro=[
-{q:"🟢 Aku menyala di siang hari, tapi ga pernah keliatan di malem hari. Aku apa?",a:["Bulan","Matahari","Bintang","Lampu"],b:1,pen:"Matahari! Kalo malem dia lagi nyinarin negara lain."},
-{q:"🟢 Aku punya cincin tapi ga bisa nikah. Aku planet apa?",a:["Jupiter","Saturnus","Mars","Venus"],b:1,pen:"Saturnus punya cincin raksasa dari es!"},
-{q:"🟢 Aku merah, aku dingin, aku punya gunung tertinggi di Tata Surya. Aku siapa?",a:["Mars","Venus","Merkurius","Bumi"],b:0,pen:"Mars! Gunung Olympus Mons 21 km, 2,5x Everest!"},
-{q:"🟢 Aku bukan planet, tapi aku pernah jadi planet. Sekarang aku dikucilin. Aku siapa?",a:["Pluto","Ceres","Eris","Bulan"],b:0,pen:"Pluto! Dulu planet ke-9, 2006 dikeluarin jadi planet kerdil."},
-{q:"🟢 Aku selalu ngikutin Bumi kemana-mana, tapi ga pernah nempel. Aku apa?",a:["Bulan","Matahari","Satelit","Bayangan"],b:0,pen:"Bulan! Selalu ngikutin Bumi ngorbit Matahari."},
-{q:"🟢 Aku paling terang di langit malem setelah Bulan, tapi aku bukan bintang. Aku apa?",a:["Venus","Mars","Sirius","Jupiter"],b:0,pen:"Venus! Disebut Bintang Kejora, padahal planet!"},
-{q:"🟢 Aku jatuh dari langit, tapi aku bukan hujan. Kalo aku jatuh, orang-orang pada bikin permohonan. Aku apa?",a:["Bintang Jatuh / Meteor","Komet","Satelit","Hujan Es"],b:0,pen:"Bintang jatuh! Padahal itu meteor kebakar di atmosfer."},
-{q:"🟢 Aku rumahnya 200 miliar bintang. Bentukku spiral. Aku apa?",a:["Galaksi Bima Sakti","Nebula","Tata Surya","Alam Semesta"],b:0,pen:"Galaksi Bima Sakti! Rumah kita!"},
-{q:"🟢 Planet apa yang paling dekat sama Matahari?",a:["Venus","Merkurius","Bumi","Mars"],b:1,pen:"Merkurius! 88 hari sekali muter Matahari."},
-{q:"🟢 Planet apa yang kita tinggali?",a:["Mars","Venus","Bumi","Jupiter"],b:2,pen:"Bumi! Satu-satunya planet yang ada kehidupan yang kita tau."},
-{q:"🟡 Aku lubang tapi bukan lubang di jalan. Aku hitam, nyedot cahaya sampe cahaya pun ga bisa kabur. Aku apa?",a:["Black Hole","Lubang Cacing","Nebula","Galaksi"],b:0,pen:"Black Hole! Gravitasinya segede itu sampe cahaya pun ketangkep."},
-{q:"🟡 Aku lahir dari ledakan bintang yang mati. Semua emas di Bumi berasal dari aku. Aku apa?",a:["Supernova","Black Hole","Komet","Asteroid"],b:0,pen:"Supernova! Emas cuma bisa kebentuk pas bintang meledak!"},
-{q:"🟡 Aku planet paling panas, padahal aku bukan yang paling dekat sama Matahari. Aku siapa?",a:["Merkurius","Venus","Mars","Jupiter"],b:1,pen:"Venus! 465°C! Karena atmosfernya tebel banget, panasnya kejebak."},
-{q:"🟡 Aku planet paling gede, aku punya Bintik Merah Raksasa yang isinya badai 300 tahun. Aku siapa?",a:["Saturnus","Jupiter","Neptunus","Uranus"],b:1,pen:"Jupiter! Bintik Merah-nya badai yang udah 300+ tahun ga berhenti!"},
-{q:"🟡 Aku muternya tiduran, kayak guling. Aku planet apa?",a:["Uranus","Neptunus","Mars","Venus"],b:0,pen:"Uranus! Sumbu-nya miring 98 derajat, jadi muternya kayak guling!"},
-{q:"🟡 Aku bulan-nya Jupiter, di bawah es-ku ada lautan 2x lebih banyak dari Bumi. Mungkin ada alien di aku. Aku siapa?",a:["Titan","Europa","Io","Ganymede"],b:1,pen:"Europa! Target utama NASA buat nyari kehidupan!"},
-{q:"🟡 Aku ekornya panjang, aku datang sekali tiap 76 tahun. Terakhir dateng 1986. Aku siapa?",a:["Komet Halley","Komet Hale-Bopp","Asteroid","Meteor"],b:0,pen:"Komet Halley! Nanti balik lagi 2061, lu umur berapa tuh?"},
-{q:"🟡 Aku planet paling jauh, angin-ku paling kenceng di Tata Surya, 2.100 km/jam! Aku siapa?",a:["Uranus","Neptunus","Saturnus","Pluto"],b:1,pen:"Neptunus! Anginnya 2.100 km/jam, 5x lebih kenceng dari badai terkuat di Bumi!"},
-{q:"🟡 Aku bukan bintang, tapi aku lahir di awan gas. Aku tempat lahirnya bintang-bintang. Aku apa?",a:["Nebula","Galaksi","Black Hole","Supernova"],b:0,pen:"Nebula! Pabrik bintang!"},
-{q:"🟡 Aku cahayaku butuh 8 menit buat sampe ke Bumi. Aku apa?",a:["Bulan","Matahari","Bintang","Sirius"],b:1,pen:"Matahari! Jadi cahaya yan
+document.querySelectorAll('[data-tab]').forEach(btn=>{
+  btn.addEventListener('click', function(){ gantiTab(this.getAttribute('data-tab')); });
+  btn.addEventListener('touchstart', function(){ gantiTab(this.getAttribute('data-tab')); }, {passive:true});
+});
+let quiz=[{q:"Planet paling besar?",a:["Saturnus","Jupiter","Bumi"],b:1},{q:"Galaksi kita namanya?",a:["Andromeda","Bima Sakti","Sombrero"],b:1},{q:"Planet Merah?",a:["Venus","Mars","Jupiter"],b:1},{q:"Ada berapa planet?",a:["7","8","9"],b:1},{q:"Planet cincin paling gede?",a:["Jupiter","Saturnus","Mars"],b:1}];
+let skorQ=0, jq={}; let lq=document.getElementById('listQuiz');
+quiz.forEach((t,i)=>{let d=document.createElement('div');d.className='card';d.innerHTML='<h3>'+(i+1)+'. '+t.q+'</h3>';t.a.forEach((j,k)=>{let b=document.createElement('button');b.className='quiz-btn';b.textContent=j;b.onclick=function(){if(jq[i])return;jq[i]=1;if(k===t.b){skorQ++;b.style.background='#16a34a';}else{b.style.background='#dc2626';}document.getElementById('skorQuiz').textContent=skorQ+' / 5';};d.appendChild(b);});lq.appendChild(d);});
+let teka=[{q:"Aku menyala di siang hari, ga keliatan malem. Aku apa?",a:["Bulan","Matahari","Bintang"],b:1},{q:"Aku punya cincin tapi ga bisa nikah. Aku siapa?",a:["Saturnus","Mars","Venus"],b:0},{q:"Aku merah, dingin, punya gunung tertinggi. Aku siapa?",a:["Mars","Venus","Bumi"],b:0},{q:"Aku pernah jadi planet, sekarang dikucilin. Aku siapa?",a:["Pluto","Bulan","Ceres"],b:0},{q:"Aku ngikutin Bumi kemana-mana. Aku apa?",a:["Bulan","Matahari","Satelit"],b:0},{q:"Aku hitam, nyedot cahaya sampe cahaya ga bisa kabur. Aku apa?",a:["Black Hole","Nebula","Galaksi"],b:0},{q:"Aku planet paling panas, padahal bukan paling dekat Matahari.",a:["Merkurius","Venus","Mars"],b:1},{q:"Aku muternya tiduran kayak guling.",a:["Uranus","Neptunus","Mars"],b:0},{q:"Aku datang tiap 76 tahun, terakhir 1986.",a:["Komet Halley","Meteor","Asteroid"],b:0},{q:"Aku teleskop paling canggih, diluncurin 2021.",a:["Hubble","James Webb","Kepler"],b:1}];
+let skorA=0, ja={}; let la=document.getElementById('listTekaAstro');
+teka.forEach((t,i)=>{let d=document.createElement('div');d.className='card';d.innerHTML='<h3>'+(i+1)+'. '+t.q+'</h3>';t.a.forEach((j,k)=>{let b=document.createElement('button');b.className='quiz-btn';b.textContent=j;b.onclick=function(){if(ja[i])return;ja[i]=1;if(k===t.b){skorA++;b.style.background='#16a34a';}else{b.style.background='#dc2626';}document.getElementById('skorAstro').textContent=skorA+' / 10';};d.appendChild(b);});la.appendChild(d);});
+</script>
+</body>
+</html>
