@@ -143,23 +143,55 @@ function setQuiz(m){qMode=m;qIdx=0;tampilQuiz();}
 function tampilQuiz(){let d=qData[qMode][qIdx];document.getElementById('soalQuiz').innerHTML=d.q;document.getElementById('opsiQuiz').innerHTML=d.o.map(o=>`<button class="btn" onclick="cekQuiz('${o}')">${o}</button> `).join('');document.getElementById('hasilQuiz').innerHTML="";}
 function cekQuiz(j){let d=qData[qMode][qIdx];if(j==d.a){skor+=10;document.getElementById('skor').innerText=skor;document.getElementById('hasilQuiz').innerHTML="BENAR! 🎉 +10 Skor! Kamu pintar!";}else{document.getElementById('hasilQuiz').innerHTML="SALAH! Jawabannya "+d.a;}}
 function nextQuiz(){qIdx=(qIdx+1)%qData[qMode].length;tampilQuiz();}
-
-async function kirimBot(){
-let inp=document.getElementById('inputBot');let asli=inp.value.trim();if(!asli)return;
-let chat=document.getElementById('chatBot');
-chat.innerHTML+="<p><b>Kamu:</b> "+asli+"</p><p><b>🤖 BOT:</b> Lagi nyari... ⏳</p>";
-chat.scrollTop=chat.scrollHeight;inp.value='';
-try{
-let res=await fetch("https://api.duckduckgo.com/?q="+encodeURIComponent(asli)+"&format=json&no_html=1&skip_disambig=1");
-let data=await res.json();
-let j=data.AbstractText||data.Answer||(data.RelatedTopics&&data.RelatedTopics[0]?data.RelatedTopics[0].Text:"");
-if(!j){let res2=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent("https://id.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(asli)));let d2=await res2.json();j=d2.extract?d2.extract.substring(0,450)+"...":"";}
-if(!j)j="Kamu nanya '"+asli+"'! Coba tanya: mars, einstein, perang dunia, soekarno, teknologi!";
-chat.innerHTML=chat.innerHTML.replace("Lagi nyari... ⏳",j);
-}catch(e){chat.innerHTML=chat.innerHTML.replace("Lagi nyari... ⏳","Kamu nanya '"+asli+"' ya? Coba tanya: mars, bumi, einstein, perang dunia, soekarno!");}
-chat.scrollTop=chat.scrollHeight;
-}
+function kirimBot(){
+  let inp=document.getElementById('inputBot');
+  let chat=document.getElementById('chatBot');
+  let asli=inp.value;
+  let t=asli.toLowerCase();
+  if(!t) return;
+  chat.innerHTML+="<p><b>Kamu:</b> "+asli+"</p>";
+  let jwb="Hmm, coba tanya tentang planet, bintang, atau luar angkasa! 🌌";
+  if(t.includes("halo")||t.includes("hai")) jwb="Halo! Aku Bot Astroverse! Mau belajar apa hari ini? 🚀";
+  else if(t.includes("planet")) jwb="Planet terdekat dari Matahari adalah Merkurius! Planet terbesar adalah Jupiter! 🪐";
+  else if(t.includes("bintang")) jwb="Bintang terdekat dari Bumi adalah Matahari! ⭐";
+  else if(t.includes("bulan")) jwb="Bulan adalah satelit alami Bumi! 🌙";
+  else if(t.includes("matahari")) jwb="Matahari adalah bintang pusat tata surya kita! ☀️";
+  else if(t.includes("mars")) jwb="Mars disebut Planet Merah karena warnanya merah! 🔴";
+  chat.innerHTML+="<p><b>Bot:</b> "+jwb+"</p>";
+  chat.scrollTop=chat.scrollHeight;
+  inp.value='';
+  }
+  
 document.getElementById('inputBot').addEventListener('keydown',e=>{if(e.key==='Enter')kirimBot()});
+
+</script>
+  <style>
+body{background:linear-gradient(180deg,#000428,#004e92,#000428);background-size:400% 400%;animation:gerakBg 15s ease infinite;overflow-x:hidden}
+@keyframes gerakBg{0%{background-position:0% 0%}50%{background-position:100% 100%}100%{background-position:0% 0%}}
+h1{animation:melayang 3s ease-in-out infinite;text-shadow:0 0 20px #00ffff,0 0 40px #ff00ff}
+@keyframes melayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.btn{transition:0.3s}
+.btn:hover{transform:scale(1.1) rotate(-2deg);box-shadow:0 0 20px #00ffff;background:#00ffff;color:black}
+.bintang{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.meteor{position:fixed;width:120px;height:3px;background:linear-gradient(90deg,white,transparent);border-radius:50%;transform:rotate(-45deg);animation:jatuh 3s linear infinite;opacity:0;pointer-events:none;z-index:1}
+@keyframes jatuh{0%{top:-10%;left:90%;opacity:1}100%{top:80%;left:10%;opacity:0}}
+.m1{animation-delay:0s}.m2{animation-delay:1.2s;left:70%}.m3{animation-delay:2.1s;left:50%}
+.planet{animation:putar 10s linear infinite;display:inline-block}
+@keyframes putar{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+</style>
+<div class="bintang">✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐</div>
+<div class="meteor m1"></div>
+<div class="meteor m2"></div>
+<div class="meteor m3"></div>
+<script>
+setInterval(()=>{
+  let m=document.createElement('div');
+  m.className='meteor';
+  m.style.top=Math.random()*30+'%';
+  m.style.left=(50+Math.random()*50)+'%';
+  document.body.appendChild(m);
+  setTimeout(()=>m.remove(),3000);
+},2500);
 </script>
 </body>
 </html>
