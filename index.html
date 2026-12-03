@@ -357,7 +357,7 @@ inp.value='';
 // 1. Jawaban cepet buat yang sering ditanya
 let j="";
 if(t.includes('halo')||t.includes('hai')||t.includes('hi')) j="Halo! Gw BOT AstroVerse UNLIMITED! Tanya apa aja, gw cariin di Wikipedia!";
-if(t.includes('siapa kamu')||t.includes('nama kamu')) j="Gw BOT AstroVerse! Bot buatan Nandz! Sekarang gw bisa jawab apa aja yang lu mau tapi jagan aneh aneh;
+if(t.includes('siapa kamu')||t.includes('nama kamu')) j="Gw BOT AstroVerse! Bot buatan Nanz! Sekarang gw bisa jawab apa aja yang lu mau tapi jagan aneh aneh;
 if(t.includes('mars')) j="Mars = Planet Merah! Gunung tertinggi Olympus Mons 21km, 2x Everest!";
 if(t.includes('einstein')) j="Albert Einstein (1879-1955) Teori Relativitas E=mc²! Paling jenius abad 20!";
 
@@ -378,7 +378,6 @@ j = "Waduh, ga ketemu tuh! Coba ketik kata lain
 }
 }catch(e){ j = "Internet lu lagi lemot / error! Coba lagi!"; }
 chat.innerHTML=chat.innerHTML.replace(`<p><b>🤖 BOT:</b> Lagi nyari... ⏳</p>`, `<p><b>🤖 BOT:</b> ${j}</p>`);
-chat.scrollTop=chat.scrollHeight;
-}
+chat.scrollTop=chat.scrollHeight;}
 </script>
 </script></body></html>  
