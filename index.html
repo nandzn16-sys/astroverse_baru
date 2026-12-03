@@ -1,382 +1,115 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AstroVerse - 100% FULL! Sains + Teknologi + Game + Astronomi</title>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AstroVerse - Nandz</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#02010a;color:#fff;padding-bottom:95px;transition:.3s}
-body.terang{background:#e0e7ff;color:#111}
-body.terang .card{background:#fff;color:#111;border-color:#a78bfa}
-.sky{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 30% 20%,#1a0b2e 0%,#02010a 55%)}
-.milkyway{position:fixed;top:-20%;left:-20%;width:140%;height:90%;z-index:-1;background:linear-gradient(115deg,transparent 35%,rgba(139,92,246,.25) 42%,rgba(236,72,153,.35) 48%,rgba(255,255,255,.45) 50%,transparent 65%);filter:blur(8px);transform:rotate(-18deg);pointer-events:none}
-.star{position:fixed;border-radius:50%;background:#fff;z-index:-1;animation:kedip var(--d) infinite}
-@keyframes kedip{0%,100%{opacity:.2}50%{opacity:1}}
-header{text-align:center;padding:28px 15px 10px;position:relative;z-index:10}
-header .logo{font-size:52px;animation:melayang 3s infinite}@keyframes melayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-header h1{font-size:34px}header h1 span{background:linear-gradient(90deg,#a78bfa,#ec4899,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-header p{color:#c4b5fd;font-size:13px;margin-top:6px}
-.container{max-width:900px;margin:auto;padding:15px;position:relative;z-index:10}
-.card{background:rgba(20,15,45,.8);backdrop-filter:blur(12px);border:1px solid rgba(167,139,250,.35);padding:18px;border-radius:22px;margin-bottom:14px}
-body.terang .card p{color:#333!important}
-body.terang .quiz-btn{background:#ede9fe!important;color:#111!important}
-.pill-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:5px}
-.pill{white-space:nowrap;padding:11px 16px;border-radius:30px;border:none;font-weight:700;cursor:pointer;font-size:13px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15)}
-body.terang .pill{background:#fff;color:#111}
-.pill.active{background:#fff!important;color:#2e1065!important}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.big-card{border-radius:20px;padding:16px;color:#fff;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.2)}
-.big-card h3{font-size:17px}.big-card p{font-size:12px;opacity:.9}.big-card .emoji{font-size:32px;position:absolute;top:12px;right:12px}
-.badge{display:inline-block;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:800;margin-bottom:8px}
-.quiz-btn{display:block;width:100%;padding:12px;margin:8px 0;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px;text-align:left;font-weight:600;cursor:pointer}
-.quiz-btn:hover{background:#7c3aed;color:#fff}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,5,30,.95);border-top:1px solid rgba(167,139,250,.3);display:flex;justify-content:space-around;padding:10px 0 12px;z-index:1000}
-.bottom-nav div{text-align:center;font-size:11px;color:#a5b4fc;cursor:pointer;font-weight:700}
-.bottom-nav div span{font-size:22px;display:block}
-.hidden{display:none}
-.solar-wrap{background:radial-gradient(circle at 50% 50%,#1e1b4b 0%,#02010a 70%);border:1px solid rgba(167,139,250,.4);border-radius:22px;padding:15px;text-align:center;overflow:hidden}
-.solar-system{position:relative;width:300px;height:300px;margin:15px auto}
-.sun{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle,#fff7ad,#facc15,#f97316);box-shadow:0 0 30px #facc15;display:flex;align-items:center;justify-content:center;z-index:5}
-.orbit{position:absolute;top:50%;left:50%;border:1px dashed rgba(255,255,255,.25);border-radius:50%;animation:orbitPutar linear infinite}
-@keyframes orbitPutar{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-.planet{position:absolute;top:-7px;left:50%;transform:translateX(-50%);border-radius:50%;display:flex;align-items:center;justify-content:center}
-.o1{width:70px;height:70px;animation-duration:4s}.o1 .planet{width:12px;height:12px;background:#a8a29e}
-.o2{width:100px;height:100px;animation-duration:7s}.o2 .planet{width:16px;height:16px;background:#fbbf24}
-.o3{width:135px;height:135px;animation-duration:10s}.o3 .planet{width:18px;height:18px;background:#60a5fa}
-.o4{width:170px;height:170px;animation-duration:14s}.o4 .planet{width:14px;height:14px;background:#f87171}
-.o5{width:210px;height:210px;animation-duration:20s}.o5 .planet{width:28px;height:28px;background:#fb923c}
-.o6{width:250px;height:250px;animation-duration:26s}.o6 .planet{width:24px;height:24px;background:#fde68a}
-.o7{width:285px;height:285px;animation-duration:32s}.o7 .planet{width:20px;height:20px;background:#67e8f9}
-.o8{width:320px;height:320px;animation-duration:38s}.o8 .planet{width:20px;height:20px;background:#818cf8}
-.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.mem{aspect-ratio:1;background:#2e1065;border:2px solid #a78bfa;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;color:#fff}
-.mem.open{background:#fff;color:#000}.mem.done{background:#16a34a;color:#fff}
-.game-btn{padding:12px 18px;border:none;border-radius:12px;font-weight:800;cursor:pointer;background:#fff;color:#2e1065;margin:5px}
-input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #a78bfa;margin:8px 0;background:#fff;color:#111;font-weight:700}
-.topbar{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
-.topbar button{padding:9px 14px;border-radius:20px;border:none;font-weight:800;cursor:pointer}
-#list205,#listSains{max-height:500px;overflow:auto;text-align:left}
-.item205{padding:8px;border-bottom:1px solid rgba(255,255,255,.15)}
-body.terang .item205{border-color:#ddd}
-.starBtn{font-size:32px;cursor:pointer;background:#2e1065;border:2px solid #a78bfa;border-radius:14px;padding:12px;color:#fff}
-.gameBox{background:#1e1b4b;border:2px solid #a78bfa;border-radius:20px;height:180px;position:relative;overflow:hidden;text-align:center}
-</style></head><body>
-<div class="sky"></div><div class="milkyway"></div><div id="bintang"></div>
-<header><div class="logo">🌌</div><h1>Astro<span>verse</span> FULL!</h1><p>✨ 100% FULL • Astronomi • Sains • Teknologi • Sejarah • Ilmuwan • Game Seru ✨</p>
-<div class="topbar"><button onclick="toggleTerang()" style="background:#facc15">🌞 Mode Terang / Gelap</button><button onclick="gantiTab('tools')" style="background:#ec4899;color:#fff">🏆 Leaderboard</button><button onclick="gantiTab('game')" style="background:#10b981;color:#fff">🎮 Main Game!</button></div>
-</header>
-<div class="container">
-<div class="pill-row">
-<button class="pill active" onclick="gantiTab('beranda',this)">🌌 Beranda</button>
-<button class="pill" onclick="gantiTab('solar',this)">🪐 Orbit</button>
-<button class="pill" onclick="gantiTab('astroFull',this)">🌌 Astronomi FULL</button>
-<button class="pill" onclick="gantiTab('sains',this)">🔬 Sains & Teknologi</button>
-<button class="pill" onclick="gantiTab('quiz',this)">🧠 Quiz 30</button>
-<button class="pill" onclick="gantiTab('tekaAstro',this)">🧩 Teka Astro</button>
-<button class="pill" onclick="gantiTab('teka',this)">🧩 Teka Umum</button>
-<button class="pill" onclick="gantiTab('astro',this)">🔭 Sejarah</button>
-<button class="pill" onclick="gantiTab('pd',this)">⚔️ Perang 8</button>
-<button class="pill" onclick="gantiTab('ilmuwan',this)">🧪 Ilmuwan 20</button>
-<button class="pill" onclick="gantiTab('game',this)">🎮 Game 7</button>
-<button class="pill" onclick="gantiTab('tools',this)">🧮 Tools</button>
-<button class="pill" onclick="gantiTab('planet',this)">🪐 Info Planet</button>
-<button class="pill" onclick="gantiTab('fakta205',this)">📜 LIHAT 300+</button>
+body{background:#0f172a;color:#fff;font-family:sans-serif;margin:0;text-align:center}
+header{padding:20px;background:#1e293b}
+header h1{color:#facc15;margin:0}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;background:#1e293b;padding:10px;position:sticky;top:0;z-index:99}
+nav button{background:#334155;color:#fff;border:none;padding:9px 11px;border-radius:10px;font-weight:bold;cursor:pointer}
+nav button.active{background:#facc15;color:#000}
+.page{display:none;padding:12px}
+.page.active{display:block}
+.card{background:#1e293b;padding:15px;border-radius:15px;margin:10px auto;max-width:600px}
+.card h2{color:#facc15;margin:5px}
+.btn{background:#facc15;border:none;padding:11px 16px;border-radius:10px;font-weight:bold;cursor:pointer;margin:4px}
+input{padding:10px;border-radius:10px;border:none;width:65%}
+.orbit{width:180px;height:180px;border:2px dashed #facc15;border-radius:50%;margin:10px auto;position:relative;animation:putar 6s linear infinite}
+.orbit b{position:absolute;top:-12px;left:50%;font-size:28px}
+@keyframes putar{to{transform:rotate(360deg)}}
+.galeri{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.galeri div{background:#0f172a;padding:15px;border-radius:12px;width:90px;font-size:30px}
+</style>
+</head>
+<body>
+<header><h1>🌌 AstroVerse</h1><p>Jelajahi Luar Angkasa! - by Nandz</p></header>
+<nav>
+<button onclick="pindah('beranda',this)" class="active">Beranda</button>
+<button onclick="pindah('orbit',this)">Orbit</button>
+<button onclick="pindah('galeri',this)">Galeri</button>
+<button onclick="pindah('fakta',this)">Fakta</button>
+<button onclick="pindah('game',this)">Game</button>
+<button onclick="pindah('quiz',this)">Quiz</button>
+<button onclick="pindah('sains',this)">Sains</button>
+<button onclick="pindah('planet',this)">Planet</button>
+</nav>
+<div id="beranda" class="page active">
+<div class="card"><h2>Selamat Datang! 🚀</h2><p>Web belajar luar angkasa buatan Nandz! Klik menu di atas!</p></div>
+<div class="card"><h2>🪐 Fakta Cepat</h2><p>Bumi 4,5 Miliar tahun! Matahari muat 1 Juta Bumi! Black Hole bikin kamu jadi spageti!</p></div>
+<div class="card"><h2>🏆 Skor Kamu: <span id="skor">0</span></h2><p>Main Game & Quiz buat nambah skor!</p></div>
 </div>
-<div id="tab-beranda">
-<div class="solar-wrap"><h3>🪐 TATA SURYA KITA - LIVE!</h3><p style="color:#c4b5fd;font-size:12px">8 Planet Muterin Matahari!</p><div class="solar-system"><div class="sun">☀️</div><div class="orbit o1"><div class="planet"></div></div><div class="orbit o2"><div class="planet"></div></div><div class="orbit o3"><div class="planet">🌍</div></div><div class="orbit o4"><div class="planet"></div></div><div class="orbit o5"><div class="planet"></div></div><div class="orbit o6"><div class="planet">🪐</div></div><div class="orbit o7"><div class="planet"></div></div><div class="orbit o8"><div class="planet"></div></div></div>
-<div class="grid3"><button class="game-btn" onclick="gantiTab('planet')">🌍 Bumi</button><button class="game-btn" onclick="gantiTab('planet')">🔴 Mars</button><button class="game-btn" onclick="gantiTab('planet')">🪐 Saturnus</button></div>
+<div id="orbit" class="page">
+<div class="card"><h2>🛰️ Orbit Simulator</h2><p>Planet lagi muterin Matahari!</p><div class="orbit"><b>🪐</b></div><p>☀️ Matahari di tengah</p><button class="btn" onclick="alert('Orbit lagi jalan! Bumi muter 365 hari!')">Info Orbit</button></div>
 </div>
-<div class="grid2" style="margin-top:12px">
-<div class="big-card" style="background:linear-gradient(135deg,#6d28d9,#ec4899)" onclick="gantiTab('quiz')"><span class="emoji">🧠</span><h3>Quiz 30 Soal</h3><p>Astronomi + Sains + Teknologi</p></div>
-<div class="big-card" style="background:linear-gradient(135deg,#f59e0b,#ef4444)" onclick="gantiTab('game')"><span class="emoji">🎮</span><h3>7 Game Seru!</h3><p>Tangkap Bintang, Memory, dll</p></div>
-<div class="big-card" style="background:linear-gradient(135deg,#1e40af,#06b6d4)" onclick="gantiTab('sains')"><span class="emoji">🔬</span><h3>Sains & Teknologi</h3><p>AI, Robot, Roket, Satelit</p></div>
-<div class="big-card" style="background:linear-gradient(135deg,#065f46,#10b981)" onclick="gantiTab('astroFull')"><span class="emoji">🌌</span><h3>Astronomi FULL</h3><p>Black Hole, Nebula, Galaksi</p></div>
-<div class="big-card" style="background:linear-gradient(135deg,#7f1d1d,#ef4444)" onclick="gantiTab('pd')"><span class="emoji">⚔️</span><h3>Perang 8</h3><p>PD 1, PD 2, Vietnam, dll</p></div>
-<div class="big-card" style="background:linear-gradient(135deg,#831843,#db2777)" onclick="gantiTab('ilmuwan')"><span class="emoji">🧪</span><h3>Ilmuwan 20</h3><p>Einstein sampe Habibie</p></div>
+<div id="galeri" class="page">
+<div class="card"><h2>📸 Galeri Angkasa</h2><div class="galeri"><div>🌍<br>Bumi</div><div>🌕<br>Bulan</div><div>☀️<br>Matahari</div><div>🪐<br>Saturnus</div><div>⭐<br>Bintang</div><div>🌌<br>Galaksi</div></div></div>
 </div>
-<div class="card" style="margin-top:12px"><span class="badge" style="background:#2e1065;color:#d8b4fe">🌌 MILKY WAY</span><h3>Galaksi Kita 200 MILIAR Bintang!</h3><p style="color:#cbd5e1">Matahari cuma 1 dari 200 miliar itu! Diameter 105.700 tahun cahaya!</p><button class="game-btn" onclick="gantiTab('astroFull')">🔭 Jelajahi Astronomi FULL →</button></div>
-<div class="card"><h3>🔥 Fakta Hari Ini</h3><p id="fakta">Pencet tombol!</p><button class="game-btn" onclick="acakFakta()">🎲 FAKTA BARU</button><button class="game-btn" onclick="faktaBaru()">💡 Fakta Sains</button><p id="faktaAcak"></p></div>
-<div class="card" style="background:linear-gradient(135deg,#f59e0b,#ef4444);text-align:center"><h2>🏆 LEADERBOARD KAMU</h2><div id="leaderboardMini" style="text-align:left"></div><button class="game-btn" onclick="gantiTab('tools')">Lihat Semua Ranking →</button></div>
-<div class="card"><h3>📅 Fenomena Langit Minggu Ini</h3><p>🌠 Hujan Meteor Perseid - 12 Agustus<br>🌕 Bulan Purnama - Tiap Bulan<br>🌑 Gerhana Matahari Total - 12 Agt 2026<br>☄️ Komet Halley - 2061</p></div>
+<div id="fakta" class="page">
+<div class="card"><h2>💡 Fakta Unik</h2><p>1. Di luar angkasa ga ada suara!</p><p>2. Sehari di Venus = 243 hari Bumi!</p><p>3. Kaki Neil Armstrong masih ada di Bulan!</p><p>4. Bintang Neutron 1 sendok = 1 Miliar Ton!</p><p>5. Saturnus bisa ngambang di air!</p></div>
 </div>
-<div id="tab-solar" class="hidden"><div class="solar-wrap"><h2>🪐 ORBIT TATA SURYA</h2><div class="solar-system" style="width:320px;height:320px"><div class="sun">☀️</div><div class="orbit o1"><div class="planet"></div></div><div class="orbit o2"><div class="planet"></div></div><div class="orbit o3"><div class="planet">🌍</div></div><div class="orbit o4"><div class="planet"></div></div><div class="orbit o5"><div class="planet"></div></div><div class="orbit o6"><div class="planet">🪐</div></div><div class="orbit o7"><div class="planet"></div></div><div class="orbit o8"><div class="planet"></div></div></div><p>Merkurius 88 hari • Neptunus 165 tahun! • Bumi 365 hari</p></div>
-<div class="card"><h3>🌞 Matahari</h3><p>Suhu 5.505°C di permukaan, 15 juta°C di inti! Umur 4,6 miliar tahun, bakal hidup 5 miliar tahun lagi!</p></div>
-<div class="card"><h3>🌍 Bumi - Rumah Kita</h3><p>71% lautan, 1 satelit (Bulan), 1,5 miliar tahun lagi masih bisa dihuni!</p></div>
+<div id="game" class="page">
+<div class="card"><h2>🎮 Game Tebak Planet</h2><p id="soalGame">1. Planet paling merah?</p>
+<button class="btn" onclick="cekGame('Mars')">Mars</button>
+<button class="btn" onclick="cekGame('Bumi')">Bumi</button>
+<button class="btn" onclick="cekGame('Jupiter')">Jupiter</button>
+<p id="hasilGame"></p><button class="btn" onclick="nextGame()">Soal Berikutnya ➡️</button></div>
 </div>
-<div id="tab-astroFull" class="hidden">
-<div class="card" style="background:linear-gradient(135deg,#1e40af,#7c3aed);text-align:center"><h2>🌌 ASTRONOMI FULL - LENGKAP!</h2><p>Black Hole, Nebula, Galaksi, Bintang, Komet, Misi - Semua Ada!</p><input placeholder="🔍 Cari astronomi... misal: Black Hole" oninput="cariAstro(this.value)"></div>
-<div class="astro-item card"><h3>🕳️ BLACK HOLE - Lubang Hitam</h3><p>Gravitasinya segede itu sampe cahaya pun ketarik! Di tengah Bima Sakti ada Sagittarius A*, massanya 4 JUTA x Matahari! Kalo lu masuk, badan lu jadi spageti! Disebut Spaghettification!</p><p><b>Fakta Gila:</b> 1 detik di dekat Black Hole = bertahun-tahun di Bumi!</p></div>
-<div class="astro-item card"><h3>🌸 NEBULA - Tempat Lahir Bintang</h3><p>Nebula Orion, Nebula Elang, Nebula Carina. Dari debu + gas, lahir bintang baru! Nebula Elang punya Pilar Penciptaan, tingginya 5 tahun cahaya!</p></div>
-<div class="astro-item card"><h3>🌌 GALAKSI - Ada Triliunan!</h3><p>Bima Sakti (kita), Andromeda (tetangga, bakal nabrak kita 5 miliar tahun lagi!), Triangulum, Whirlpool, Sombrero. Bima Sakti lebar 105.700 tahun cahaya, isinya 200 miliar bintang!</p></div>
-<div class="astro-item card"><h3>⭐ BINTANG - Macam-Macam</h3><p><b>Bintang Neutron:</b> 1 sendok teh = 1 miliar ton!<br><b>Supergiant:</b> Betelgeuse 1000x Matahari!<br><b>Katai Putih:</b> Matahari bakal jadi ini!<br><b>Supernova:</b> Ledakan bintang, lebih terang dari 1 galaksi!</p></div>
-<div class="astro-item card"><h3>☄️ KOMET & ASTEROID</h3><p><b>Komet Halley:</b> 76 tahun sekali, terakhir 1986, berikutnya 2061<br><b>Asteroid Bennu:</b> Umur 4,5 miliar tahun, pernah diambil sampelnya!<br><b>DART NASA:</b> Berhasil belokin asteroid 2022!</p></div>
-<div class="astro-item card"><h3>🚀 MISI LUAR ANGKASA TERBARU</h3><p><b>Artemis:</b> Balik ke Bulan 2026-2028, mau bikin base di Bulan!<br><b>Perseverance:</b> Cari kehidupan di Mars!<br><b>James Webb:</b> Liat galaksi pertama, 13,5 miliar tahun lalu!<br><b>Parker Solar:</b> Sentuh Matahari!</p></div>
-<div class="astro-item card"><h3>🪐 EXOPLANET - Planet Luar Tata Surya</h3><p>Udah ketemu 5.000+ planet! Ada planet hujan kaca (HD 189733b), planet hujan safir, planet dari berlian (55 Cancri e), planet isinya air semua! Mungkin ada kehidupan di sana!</p></div>
-<div class="astro-item card"><h3>👽 ALIEN? ADA GA?</h3><p>Ilmuwan belum nemu alien, tapi ada sinyal aneh dari luar angkasa! Europa (bulan Jupiter) punya lautan bawah es, mungkin ada kehidupan! Mars dulu punya air, mungkin dulu ada mikroba!</p></div>
+<div id="quiz" class="page">
+<div class="card"><h2>🧠 Quiz Cepat</h2><p id="soalQuiz">1. Siapa presiden pertama Indonesia?</p>
+<button class="btn" onclick="cekQuiz('Soekarno')">Soekarno</button>
+<button class="btn" onclick="cekQuiz('Jokowi')">Jokowi</button>
+<button class="btn" onclick="cekQuiz('Habibie')">Habibie</button>
+<p id="hasilQuiz"></p><button class="btn" onclick="nextQuiz()">Soal Berikutnya ➡️</button></div>
 </div>
-<div id="tab-sains" class="hidden">
-<div class="card" style="background:linear-gradient(135deg,#065f46,#10b981);text-align:center"><h2>🔬 SAINS & TEKNOLOGI - FULL!</h2><p>AI, Robot, Roket, Satelit, Komputer, Medis, Energi - Semua!</p><input placeholder="🔍 Cari sains... misal: AI" oninput="cariSains(this.value)"></div>
-<div class="sains-item card"><h3>🤖 AI - Kecerdasan Buatan</h3><p>ChatGPT, Gemini, dll bisa nulis, gambar, ngoding! AI udah bisa deteksi kanker lebih cepet dari dokter! Tapi AI ga bisa ngerasain kayak manusia!</p><p><b>Masa Depan:</b> AI bakal bantu astronot di Mars!</p></div>
-<div class="sains-item card"><h3>🦾 ROBOT</h3><p>Robot Perseverance di Mars, Robot Asimo, Robot bedah! Robot di pabrik Tesla bisa bikin mobil sendiri! Di Jepang ada robot jadi pelayan restoran!</p></div>
-<div class="sains-item card"><h3>🚀 ROKET & SATELIT</h3><p><b>SpaceX Starship:</b> Roket terbesar, bisa dipake ulang!<br><b>Starlink:</b> 7.000+ satelit internet Elon Musk!<br><b>Satelit Indonesia:</b> Satria-1, buat internet di pelosok!</p></div>
-<div class="sains-item card"><h3>💻 KOMPUTER & INTERNET</h3><p><b>Komputer Kuantum:</b> 100 juta x lebih cepet dari laptop lu!<br><b>5G:</b> Internet super cepet!<br><b>Chip:</b> Sekecil kuku, isinya miliaran transistor!</p></div>
-<div class="sains-item card"><h3>⚡ ENERGI MASA DEPAN</h3><p><b>Panel Surya:</b> Dari Matahari!<br><b>Fusi Nuklir:</b> Energi Matahari di Bumi, lagi diteliti!<br><b>Mobil Listrik:</b> Tesla, BYD, ga pake bensin!</p></div>
-<div class="sains-item card"><h3>🧬 SAINS MEDIS</h3><p><b>Vaksin mRNA:</b> Teknologi Covid!<br><b>CRISPR:</b> Edit gen, bisa sembuhin penyakit turunan!<br><b>Cangkok:</b> Jantung babi udah dicangkok ke manusia!</p></div>
-<div class="sains-item card"><h3>🌍 SAINS BUMI & LINGKUNGAN</h3><p><b>Pemanasan Global:</b> Bumi naik 1,5°C, es kutub mencair!<br><b>Gempa:</b> Indonesia di Ring of Fire!<br><b>Gunung Berapi:</b> Indonesia punya 130 gunung aktif!</p></div>
-<div class="sains-item card"><h3>🧪 EKSPERIMEN SERU DI RUMAH</h3><p>1. Balon + soda + cuka = balon ngembang sendiri!<br>2. Susu + pewarna + sabun = galaksi di piring!<br>3. Es + garam = bisa bekuin air dalam 5 detik!</p></div>
+<div id="sains" class="page">
+<div class="card"><h2>🔬 Sains & Tokoh</h2><p><b>Einstein:</b> E=mc², Relativitas!</p><p><b>Newton:</b> Gravitasi dari apel jatuh!</p><p><b>Habibie:</b> Bapak Teknologi, pesawat N250!</p><p><b>Kartini:</b> Pejuang emansipasi wanita!</p><p><b>Soekarno:</b> Proklamator Indonesia!</p></div>
 </div>
-<div id="tab-quiz" class="hidden"><div class="card" style="background:linear-gradient(135deg,#1e40af,#7c3aed);text-align:center"><h2>🧠 QUIZ 30 SOAL - FULL!</h2><p>Skor: <b id="skorQuiz">0 / 30</b> • Total Main: <span id="totalMain">0</span></p><input id="namaPemain" placeholder="Nama kamu buat Leaderboard..." value="Nandz"><button class="game-btn" onclick="simpanNama()">💾 Simpan Nama</button></div><div id="listQuiz"></div><div class="card" style="text-align:center"><h3 id="hasilQuiz">Semangat!</h3></div></div>
-<div id="tab-tekaAstro" class="hidden"><div class="card" style="background:linear-gradient(135deg,#6d28d9,#db2777);text-align:center"><h2>🧩 TEKA-TEKI ASTRO 10</h2><p>Skor: <b id="skorAstro">0 / 10</b></p></div><div id="listTekaAstro"></div></div>
-<div id="tab-teka" class="hidden"><div class="card" style="background:linear-gradient(135deg,#065f46,#10b981);text-align:center"><h2>🧩 TEKA-TEKI UMUM 10</h2><p>Skor: <b id="skor">0 / 10</b></p></div><div id="listTeka"></div></div>
-<div id="tab-astro" class="hidden"><div class="card"><h3>🔭 Copernicus 1543</h3><p>Matahari pusatnya! Dulu orang kira Bumi pusatnya, dia berani beda!</p></div><div class="card"><h3>🔭 Galileo 1609</h3><p>Bulan punya kawah, Jupiter punya bulan! Dia dihukum gara-gara bener!</p></div><div class="card"><h3>🚀 Apollo 11 1969</h3><p>Manusia ke Bulan! Neil Armstrong: Satu langkah kecil...</p></div><div class="card"><h3>🛰️ James Webb 2021</h3><p>Teleskop paling canggih, liat galaksi pertama!</p></div><div class="card"><h3>🔮 Masa Depan 2030+</h3><p>Manusia ke Mars, cari kehidupan di Europa!</p></div></div>
-<div id="tab-pd" class="hidden">
-<div class="card" style="background:linear-gradient(135deg,#7f1d1d,#ef4444);text-align:center"><h2>⚔️ 8 PERANG BESAR</h2><input placeholder="🔍 Cari perang... misal: Vietnam" oninput="cari('perang',this.value)"></div>
-<div class="perang-item card"><h3>⚔️ Perang Dunia 1 (1914-1918)</h3><p>Gara-gara Pangeran Austria dibunuh. Korban 20 juta!</p></div>
-<div class="perang-item card"><h3>⚔️ Perang Dunia 2 (1939-1945)</h3><p>Jerman+Jepang vs Amerika+Inggris+Rusia. Korban 70 juta! Lahir PBB.</p></div>
-<div class="perang-item card"><h3>🥶 Perang Dingin (1947-1991)</h3><p>Amerika vs Rusia, lomba nuklir & luar angkasa!</p></div>
-<div class="perang-item card"><h3>🌿 Perang Vietnam (1955-1975)</h3><p>Amerika kalah! Vietnam jadi 1 negara.</p></div>
-<div class="perang-item card"><h3>🇰🇷 Perang Korea (1950-1953)</h3><p>Hasil SERI! Korea masih kebagi 2!</p></div>
-<div class="perang-item card"><h3>🇮🇩 Perang Kemerdekaan Indonesia (1945-1949)</h3><p>Indonesia vs Belanda! Serangan Umum 1 Maret 1949!</p></div>
-<div class="perang-item card"><h3>👑 Perang Napoleon (1803-1815)</h3><p>Napoleon kuasain Eropa, kalah di Waterloo.</p></div>
-<div class="perang-item card"><h3>✝️ Perang Salib (1096-1291)</h3><p>Eropa vs Muslim rebutan Yerusalem. Salahuddin Al-Ayyubi!</p></div>
+<div id="planet" class="page">
+<div class="card"><h2>🪐 Daftar Planet</h2><p><b>Merkurius:</b> Paling dekat Matahari, panas banget!</p><p><b>Venus:</b> Paling panas 465°C!</p><p><b>Mars:</b> Planet Merah, gunung 21km!</p><p><b>Jupiter:</b> TERBESAR, 1300x Bumi!</p><p><b>Saturnus:</b> Cincin es paling cantik!</p><p><b>Neptunus:</b> Paling jauh, angin 2000km/jam!</p></div>
 </div>
-<div id="tab-ilmuwan" class="hidden">
-<div class="card" style="background:linear-gradient(135deg,#1e40af,#7c3aed);text-align:center"><h2>🧪 20 ILMUWAN DUNIA</h2><input placeholder="🔍 Cari ilmuwan... misal: Einstein" oninput="cari('ilmuwan',this.value)"></div>
-<div class="grid2">
-<div class="card ilmuwan-item" onclick="sci('💡 Edison - AMERIKA','Lampu pijar, 1093 paten!')"><h3>💡 Edison</h3><p>🇺🇸 Amerika</p></div>
-<div class="card ilmuwan-item" onclick="sci('☢️ Oppenheimer - AMERIKA','Bapak Bom Atom')"><h3>☢️ Oppenheimer</h3><p>🇺🇸 Amerika</p></div>
-<div class="card ilmuwan-item" onclick="sci('🌕 Neil Armstrong - AMERIKA','Pertama jalan di Bulan 1969!')"><h3>🌕 Neil Armstrong</h3><p>🇺🇸 Amerika</p></div>
-<div class="card ilmuwan-item" onclick="sci('⚡ Tesla - AMERIKA','Listrik AC, ide WiFi!')"><h3>⚡ Tesla</h3><p>🇺🇸 Amerika</p></div>
-<div class="card ilmuwan-item" onclick="sci('🧠 Einstein - JERMAN','E=mc², waktu bisa melambat!')"><h3>🧠 Einstein</h3><p>🇩🇪 Jerman</p></div>
-<div class="card ilmuwan-item" onclick="sci('🍎 Newton - INGGRIS','Gravitasi, apel jatuh!')"><h3>🍎 Newton</h3><p>Inggris</p></div>
-<div class="card ilmuwan-item" onclick="sci('🐒 Darwin - INGGRIS','Teori Evolusi!')"><h3>🐒 Darwin</h3><p>Inggris</p></div>
-<div class="card ilmuwan-item" onclick="sci('☢️ Marie Curie - POLANDIA','Nobel 2x, nemuin radium!')"><h3>☢️ Marie Curie</h3><p>Polandia</p></div>
-<div class="card ilmuwan-item" onclick="sci('🔭 Galileo - ITALIA','Bulan punya kawah!')"><h3>🔭 Galileo</h3><p>Italia</p></div>
-<div class="card ilmuwan-item" onclick="sci('✈️ Habibie - INDONESIA','Teori retak pesawat, Presiden ke-3!')"><h3>✈️ Habibie</h3><p>Indonesia</p></div>
-<div class="card ilmuwan-item" onclick="sci('📚 Kartini - INDONESIA','Pejuang pendidikan perempuan!')"><h3>📚 Kartini</h3><p>Indonesia</p></div>
-<div class="card ilmuwan-item" onclick="sci('🚀 Gagarin - RUSIA','Orang pertama ke luar angkasa 1961!')"><h3>🚀 Gagarin</h3><p>Rusia</p></div>
-<div class="card ilmuwan-item" onclick="sci('👨‍🚀 Elon Musk - AMERIKA','SpaceX, Tesla, Starlink! Bikin roket bisa balik lagi!')"><h3>🚀 Elon Musk</h3><p>🇺🇸 Amerika</p></div>
-<div class="card ilmuwan-item" onclick="sci('🧑‍💻 Alan Turing - INGGRIS','Bapak Komputer, pecahin kode Nazi!')"><h3>💻 Alan Turing</h3><p>Inggris</p></div>
-<div class="card ilmuwan-item" onclick="sci('👩‍🔬 Katherine Johnson - AMERIKA','Hitung jalur Apollo 11 ke Bulan!')"><h3>🧮 Katherine Johnson</h3><p>🇺🇸 Amerika</p></div>
-<div class="card ilmuwan-item" onclick="sci('🔬 Stephen Hawking - INGGRIS','Black Hole, kursi roda tapi jenius!')"><h3>🕳️ Hawking</h3><p>Inggris</p></div>
-<div class="card ilmuwan-item" onclick="sci('🌌 Carl Sagan - AMERIKA','Cosmos, kita terbuat dari debu bintang!')"><h3>🌌 Carl Sagan</h3><p>🇺🇸 Amerika</p></div>
-<div class="card ilmuwan-item" onclick="sci('🧪 Louis Pasteur - PRANCIS','Vaksin, susu pasteurisasi!')"><h3>🧪 Pasteur</h3><p>Prancis</p></div>
-<div class="card ilmuwan-item" onclick="sci('💡 Alexander Graham Bell - SKOTLANDIA','Nemuin telepon!')"><h3>☎️ Bell</h3><p>Skotlandia</p></div>
-<div class="card ilmuwan-item" onclick="sci('🚀 Wernher von Braun - JERMAN','Bapak Roket NASA!')"><h3>🚀 Von Braun</h3><p>Jerman</p></div>
-</div>
-<div id="sciDetail" class="card hidden"><h3 id="sNama"></h3><p id="sDesc"></p></div>
-<div class="card"><h3>👨‍🚀 Tebak Ilmuwan</h3><p id="tebakI">Pencet mulai!</p><input id="jawI" placeholder="Tebak nama ilmuwan..."><button class="game-btn" onclick="cekI()">CEK JAWABAN</button><p id="hasilI"></p><button class="game-btn" onclick="baruI()">🔄 ILMUWAN BARU</button></div>
-</div>
-<div id="tab-game" class="hidden">
-<div class="card" style="background:linear-gradient(135deg,#f59e0b,#ef4444);text-align:center"><h2>🎮 7 GAME SUPER SERU!</h2><p>High Score Memory: <b id="highMem">0</b> klik • Bintang: <b id="skorBintang">0</b></p></div>
-<div class="card"><h3>⭐ GAME 1: TANGKAP BINTANG! (PALING SERU!)</h3><p>Pencet bintang yang muncul secepetnya! 30 detik!</p><div class="gameBox"><p id="timerBintang" style="font-size:20px;margin-top:10px">Waktu: 30</p><h1 id="bintangGame" style="font-size:60px;cursor:pointer;margin-top:10px" onclick="tangkapBintang()">⭐</h1><p id="hasilBintang">Pencet MULAI!</p></div><button class="game-btn" onclick="mulaiBintang()">▶️ MULAI TANGKAP!</button></div>
-<div class="card"><h3>🧠 GAME 2: MEMORY PLANET</h3><p>Pasangan: <span id="pasangan">0 / 6</span> • Klik: <span id="klikGame">0</span></p><div class="mem-grid" id="memGrid" style="margin-top:12px"></div><button class="game-btn" onclick="resetMem()" style="margin-top:12px">🔄 Main Lagi</button><p id="hasilMem"></p></div>
-<div class="card"><h3>⚡ GAME 3: TEBAK CEPET 10 DETIK</h3><p>Skor: <b id="skorCepet">0</b> • Waktu: <b id="waktuCepet">10</b></p><h3 id="soalCepet">Klik MULAI!</h3><div id="jawabanCepet"></div><button class="game-btn" onclick="mulaiCepet()">▶️ MULAI</button><p id="hasilCepet"></p></div>
-<div class="card"><h3>🎲 GAME 4: Tebak Angka Planet</h3><p>Angka 1-10!</p><input id="angka" type="number" placeholder="1-10"><button class="game-btn" onclick="cekAngka()">TEBAK!</button><p id="hasilAngka"></p></div>
-<div class="card"><h3>🎨 GAME 5: Tebak Warna Planet</h3><p id="soalWarna">Pencet mulai!</p><div id="opsiWarna"></div><p id="hasilWarna"></p><button class="game-btn" onclick="baruWarna()">🎨 WARNA BARU</button></div>
-<div class="card"><h3>⚡ GAME 6: Reflek Cepet!</h3><p>Pencet secepetnya pas lampu ijo!</p><div id="lampuReflek" style="width:100px;height:100px;border-radius:50%;background:red;margin:10px auto"></div><p id="hasilReflek">Pencet MULAI!</p><button class="game-btn" onclick="mulaiReflek()">▶️ MULAI REFLEK</button><button class="game-btn" onclick="pencetReflek()">👆 PENCET!</button></div>
-<div class="card"><h3>🔢 GAME 7: Tebak Cepet Matematika Luar Angkasa</h3><p id="soalMath">Pencet mulai!</p><input id="jawMath" type="number" placeholder="Jawaban..."><button class="game-btn" onclick="cekMath()">CEK!</button><p id="hasilMath"></p><button class="game-btn" onclick="baruMath()">🔄 SOAL BARU</button></div>
-</div>
-<div id="tab-tools" class="hidden">
-<div class="card" style="background:linear-gradient(135deg,#f59e0b,#ef4444);text-align:center"><h2>🏆 LEADERBOARD</h2><div id="leaderboard" style="text-align:left;margin-top:10px"></div><button class="game-btn" onclick="resetLeaderboard()">🗑️ Reset Ranking</button></div>
-<div class="card"><h3>💡 FAKTA ACAK ASTRONOMI</h3><p id="faktaAcak" style="margin:10px 0">Klik tombol buat dapet fakta baru!</p><button class="game-btn" onclick="faktaBaru()">🎲 Fakta Baru!</button></div>
-<div class="card"><h3>⚖️ KALKULATOR BERAT DI PLANET LAIN</h3><input id="beratBumi" type="number" placeholder="Berat kamu di Bumi (kg) misal 50"><select id="pilihPlanetBerat"><option value="0.38">Merkurius</option><option value="0.91">Venus</option><option value="1">Bumi</option><option value="0.38">Mars</option><option value="2.34">Jupiter</option><option value="1.06">Saturnus</option><option value="0.92">Uranus</option><option value="1.19">Neptunus</option><option value="0.17">Bulan</option></select><button class="game-btn" onclick="hitungBerat()">Hitung!</button><p id="hasilBerat"></p></div>
-<div class="card"><h3>🎂 KALKULATOR UMUR DI PLANET LAIN</h3><input id="umurBumi" type="number" placeholder="Umur kamu misal 16"><button class="game-btn" onclick="hitungUmur()">Hitung Umur Planet!</button><p id="hasilUmur"></p></div>
-<div class="card"><h3>📅 KALENDER FENOMENA LANGIT</h3><p>🌠 12-13 Agustus: Hujan Meteor Perseid<br>🌑 12 Agt 2026: Gerhana Matahari Total<br>🌕 Tiap bulan: Bulan Purnama<br>☄️ Komet Halley: 2061</p></div>
-<div class="card"><h3>💬 MOTIVASI ASTRONOMI</h3><p id="motivasi">"Langit bukan batas, tapi awal."</p><button class="game-btn" onclick="motivasiBaru()">✨ Motivasi Baru</button></div>
-<div class="card"><h3>🧮 KALKULATOR JARAK CAHAYA</h3><p>1 Tahun Cahaya = 9,46 Triliun KM!</p><input id="thnCahaya" type="number" placeholder="Berapa tahun cahaya? misal 4,2"><button class="game-btn" onclick="hitungCahaya()">Hitung KM!</button><p id="hasilCahaya"></p></div>
-</div>
-<div id="tab-planet" class="hidden">
-<div class="card" style="text-align:center;background:linear-gradient(135deg,#1e40af,#7c3aed)"><h2>🪐 INFO 8 PLANET LENGKAP</h2><p>Favorit kamu: <b id="favoritList">Belum ada</b></p></div>
-<div id="listPlanet"></div>
-<div class="card"><h3>🪐 Tebak Planet</h3><p id="tebakP">Pencet mulai!</p><input id="jawP" placeholder="Tebak nama planet..."><button class="game-btn" onclick="cekP()">CEK JAWABAN</button><p id="hasilP"></p><button class="game-btn" onclick="baruP()">🔄 PLANET BARU</button></div>
-<div class="card"><h3>🌌 Tebak Galaksi</h3><p id="tebakG">Pencet mulai!</p><input id="jawG" placeholder="Tebak nama galaksi..."><button class="game-btn" onclick="cekG()">CEK JAWABAN</button><p id="hasilG"></p><button class="game-btn" onclick="baruG()">🔄 GALAKSI BARU</button></div>
-</div>
-<div id="tab-fakta205" class="hidden">
-<div class="card" style="text-align:center"><h2>📜 LIHAT 300+ - FULL!</h2><p>Scroll sampe bawah, total 300+ data!</p><button class="game-btn" onclick="lihatSemua()">📜 LIHAT SEMUA</button><div id="list205"></div></div>
-</div>
-</div>
-<div class="bottom-nav">
-<div onclick="gantiTab('beranda')"><span>🌌</span>Beranda</div>
-<div onclick="gantiTab('game')"><span>🎮</span>Game</div>
-<div onclick="gantiTab('sains')"><span>🔬</span>Sains</div>
-<div onclick="gantiTab('quiz')"><span>🧠</span>Quiz</div>
-<div onclick="gantiTab('planet')"><span>🪐</span>Planet</div>
-</div>
-<script>
-let wadah=document.getElementById('bintang');
-for(let i=0;i<120;i++){let s=document.createElement('div');s.className='star';s.style.width=(Math.random()*2+1)+'px';s.style.height=s.style.width;s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.setProperty('--d',(Math.random()*3+1)+'s');wadah.appendChild(s);}
-function gantiTab(id,btn){['beranda','solar','astroFull','sains','quiz','tekaAstro','teka','astro','pd','ilmuwan','game','tools','planet','fakta205'].forEach(x=>{let el=document.getElementById('tab-'+x);if(el)el.classList.add('hidden')});let t=document.getElementById('tab-'+id);if(t)t.classList.remove('hidden');document.querySelectorAll('.pill').forEach(b=>b.classList.remove('active'));if(btn&&btn.classList&&btn.classList.contains('pill'))btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
-function sci(n,d){let e=document.getElementById('sciDetail');e.classList.remove('hidden');document.getElementById('sNama').innerText=n;document.getElementById('sDesc').innerText=d;}
-function toggleTerang(){document.body.classList.toggle('terang');}
-function cari(tipe,keyword){keyword=keyword.toLowerCase();if(tipe==='ilmuwan'){document.querySelectorAll('.ilmuwan-item').forEach(el=>{el.style.display=el.innerText.toLowerCase().includes(keyword)?'':'none'})}else{document.querySelectorAll('.perang-item').forEach(el=>{el.style.display=el.innerText.toLowerCase().includes(keyword)?'':'none'})}}
-function cariAstro(k){k=k.toLowerCase();document.querySelectorAll('.astro-item').forEach(el=>{el.style.display=el.innerText.toLowerCase().includes(k)?'':'none'})}
-function cariSains(k){k=k.toLowerCase();document.querySelectorAll('.sains-item').forEach(el=>{el.style.display=el.innerText.toLowerCase().includes(k)?'':'none'})}
-function getLB(){try{return JSON.parse(localStorage.getItem('astroLB')||'[]')}catch(e){return[]}}
-function simpanSkor(jenis,skor){let nama=document.getElementById('namaPemain').value||'Nandz';let lb=getLB();lb.push({nama:nama,jenis:jenis,skor:skor,tanggal:new Date().toLocaleDateString('id-ID')});lb.sort((a,b)=>b.skor-a.skor);lb=lb.slice(0,5);localStorage.setItem('astroLB',JSON.stringify(lb));tampilLB();}
-function tampilLB(){let lb=getLB();let el=document.getElementById('leaderboard');let mini=document.getElementById('leaderboardMini');if(lb.length===0){if(el)el.innerHTML='Belum ada skor. Main Quiz dulu!';if(mini)mini.innerHTML='Belum ada skor.'}else{let h=lb.map((x,i)=>`<div style="background:rgba(255,255,255,.1);padding:8px;border-radius:10px;margin:4px 0">${i+1}. 🏆 ${x.nama} - ${x.jenis}: ${x.skor} poin (${x.tanggal})</div>`).join('');if(el)el.innerHTML=h;if(mini)mini.innerHTML=h}}
-function resetLeaderboard(){localStorage.removeItem('astroLB');tampilLB();}
-function simpanNama(){alert('Nama disimpan: '+document.getElementById('namaPemain').value+'!');}
-tampilLB();
-let faktas=["Matahari itu 99.8% massa Tata Surya!","Satu hari di Venus lebih lama dari satu tahunnya!","Di Neptunus hujan berlian!","Black Hole bisa bikin waktu melambat!","Ada 200 miliar bintang di Bima Sakti!","Saturnus bisa ngapung di air!","Cahaya Matahari 8 menit sampe Bumi!","Emas di Bumi dari ledakan supernova!","Bulan menjauh 3.8 cm tiap tahun!","Jupiter jadi tameng Bumi!","Ada planet dari berlian!","Suara ga ada di luar angkasa!","Uranus muternya tiduran!","Komet Halley datang tiap 76 tahun!","AI bisa deteksi kanker lebih cepet dari dokter!","Robot Perseverance lagi di Mars sekarang!","Komputer Kuantum 100 juta x lebih cepet!","Satelit Starlink ada 7000+!","Indonesia punya 130 gunung aktif!","CRISPR bisa edit gen manusia!"];
-function faktaBaru(){document.getElementById('faktaAcak').innerText='💡 '+faktas[Math.floor(Math.random()*faktas.length)]}
-let motis=["Langit bukan batas, tapi awal.","Jangan takut bermimpi setinggi bintang.","Setiap bintang pernah jadi debu, tapi bersinar.","Kamu terbuat dari debu bintang!","Jelajahi, bertanya, jangan berhenti penasaran."];
-function motivasiBaru(){document.getElementById('motivasi').innerText='"'+motis[Math.floor(Math.random()*motis.length)]+'"'}
-function hitungBerat(){let b=parseFloat(document.getElementById('beratBumi').value);let f=parseFloat(document.getElementById('pilihPlanetBerat').value);if(!b){document.getElementById('hasilBerat').innerText='Isi berat dulu!';return}document.getElementById('hasilBerat').innerText='⚖️ Berat kamu: '+(b*f).toFixed(1)+' kg!';}
-function hitungUmur(){let u=parseFloat(document.getElementById('umurBumi').value);if(!u){document.getElementById('hasilUmur').innerText='Isi umur dulu!';return}document.getElementById('hasilUmur').innerText='🎂 Merkurius '+(u/0.24).toFixed(1)+' thn, Venus '+(u/0.62).toFixed(1)+' thn, Mars '+(u/1.88).toFixed(1)+' thn, Jupiter '+(u/11.86).toFixed(1)+' thn!';}
-function hitungCahaya(){let v=parseFloat(document.getElementById('thnCahaya').value);if(!v)return;document.getElementById('hasilCahaya').innerText='💡 '+(v*9.46).toFixed(2)+' Triliun KM! Jauh banget!';}
-let planetData=[{nama:'Merkurius',emoji:'⚪',suhu:'167°C',jarak:'57 jt km',hari:'88 hari',desc:'Paling deket Matahari!'},{nama:'Venus',emoji:'🟡',suhu:'464°C',jarak:'108 jt km',hari:'225 hari',desc:'Paling panas!'},{nama:'Bumi',emoji:'🌍',suhu:'15°C',jarak:'150 jt km',hari:'365 hari',desc:'Ada kehidupan!'},{nama:'Mars',emoji:'🔴',suhu:'-65°C',jarak:'228 jt km',hari:'687 hari',desc:'Target manusia berikutnya!'},{nama:'Jupiter',emoji:'🟠',suhu:'-110°C',jarak:'778 jt km',hari:'12 tahun',desc:'Paling gede! 1300x Bumi!'},{nama:'Saturnus',emoji:'🪐',suhu:'-140°C',jarak:'1.4 M km',hari:'29 tahun',desc:'Cincin es paling indah!'},{nama:'Uranus',emoji:'🩵',suhu:'-195°C',jarak:'2.9 M km',hari:'84 tahun',desc:'Muternya tiduran!'},{nama:'Neptunus',emoji:'🔵',suhu:'-200°C',jarak:'4.5 M km',hari:'165 tahun',desc:'Angin 2100 km/jam!'}];
-let favorit=[];let lp=document.getElementById('listPlanet');
-planetData.forEach((p)=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<h3>${p.emoji} ${p.nama} <button onclick="tambahFavorit('${p.nama}')" style="float:right;background:#facc15;border:none;padding:6px 10px;border-radius:10px;cursor:pointer">⭐ Favorit</button></h3><p>🌡️ ${p.suhu} | 📏 ${p.jarak} | 🕐 ${p.hari}</p><p>${p.desc}</p>`;lp.appendChild(d);});
-function tambahFavorit(nama){if(!favorit.includes(nama))favorit.push(nama);document.getElementById('favoritList').innerText=favorit.join(', ');alert(nama+' ditambah ke favorit! ⭐');}
-const FAKTA=["Matahari itu bintang.","Bulan bukan bintang.","Mars disebut planet merah.","Jupiter planet terbesar.","Saturnus punya cincin es.","Uranus miring 98 derajat.","Neptunus paling jauh.","Merkurius paling kecil.","Venus paling panas.","Bumi satu-satunya ada kehidupan.","Galaksi kita Bima Sakti.","Andromeda akan tabrakan dengan kita.","Ada lubang hitam di tengah galaksi.","Cahaya Matahari 8 menit ke Bumi.","Bulan menjauh 3,8 cm per tahun.","Ada air di Bulan.","Mars punya gunung tertinggi.","Jupiter punya 95 bulan.","Titan punya danau metana.","Europa punya lautan bawah es.","Io gunung berapinya 400.","Ada planet hujan kaca.","Ada planet hujan safir.","Bintang neutron sangat padat.","Supernova bisa lebih terang dari galaksi.","Komet Halley datang 76 tahun sekali.","Asteroid bisa punya bulan.","DART berhasil belokin asteroid.","James Webb bisa lihat masa lalu.","Hubble udah 35 tahun.","ISS muter Bumi 16x sehari.","Astronot tumbuh 5cm di luar angkasa.","Luar angkasa hening total.","Ada awan alkohol di luar angkasa.","Nebula tempat lahir bintang.","Bintang lahir dari debu dan gas.","Matahari akan jadi raksasa merah.","Bulan terbentuk dari tabrakan.","Pluto punya hati dari es.","Venus sehari lebih lama dari setahun.","Merkurius kawahnya banyak.","Saturnus bisa ngambang di air.","Uranus ditemukan 1781.","Neptunus ditemukan 1846.","Galileo nemuin bulan Jupiter.","Ada 200 miliar bintang di Bima Sakti.","Ada triliunan galaksi.","Komet punya 2 ekor.","Meteor itu komet yang jatuh.","Bintang bisa punya 7 planet.","Triton muternya kebalik.","Enceladus semburin es.","Ganymede bulan terbesar.","Callisto kawahnya paling banyak.","Phobos bakal nabrak Mars.","Deimos artinya ketakutan.","Mimas kayak Death Star.","Rhea dari es 75%.","Iapetus warnanya belang.","Hyperion kayak spons.","Miranda tebingnya 20km.","Charon warnanya merah.","Bulan diameternya 3474 km.","Bumi diameternya 12742 km.","Matahari diameternya 1,39 juta km.","Jupiter diameternya 142984 km.","Saturnus diameternya 120536 km.","Venus diameternya 12104 km.","Mars diameternya 6779 km.","Merkurius diameternya 4879 km.","Uranus diameternya 51118 km.","Neptunus diameternya 49528 km.","Cahaya Bulan ke Bumi 1,3 detik.","Cahaya Proxima 4,2 tahun.","Andromeda lebar 220 ribu tahun cahaya.","Bima Sakti punya 4 lengan.","Lubang hitam bisa segede tata surya.","Bintang neutron muter 716x per detik.","Ada planet yang menguap.","Ada planet isinya air semua.","Ada planet setahunnya 8 jam.","Ada planet 2x lebih panas dari Matahari.","Asteroid Bennu umurnya 4,5 miliar tahun.","Asteroid Ryugu bentuknya berlian.","James Webb suhunya -233°C.","ISS beratnya 420 ton.","ISS segede lapangan bola.","Roket Saturn V tingginya 110 meter.","Astronot ISS liat sunrise 16x.","Black Hole Sagittarius A* 4 juta x Matahari.","Nebula Orion tempat lahir bintang.","Betelgeuse 1000x Matahari.","1 sendok bintang neutron = 1 miliar ton.","AI bisa deteksi kanker lebih cepet.","Robot Perseverance di Mars.","SpaceX Starship roket terbesar.","Starlink ada 7000+ satelit.","Komputer Kuantum 100 juta x lebih cepet.","CRISPR bisa edit gen.","Vaksin mRNA dari Covid.","Indonesia punya 130 gunung aktif.","Mobil listrik ga pake bensin.","Panel surya dari Matahari.","Fusi nuklir energi Matahari di Bumi."];
-const PLANET=[["Merkurius","Planet terkecil"],["Venus","Planet terpanas"],["Bumi","Ada kehidupan"],["Mars","Planet merah"],["Jupiter","Planet terbesar"],["Saturnus","Punya cincin"],["Uranus","Miring 98 derajat"],["Neptunus","Paling jauh"],["Pluto","Punya hati es"],["Bulan","Satelit Bumi"],["Io","400 gunung berapi"],["Europa","Lautan bawah es"],["Ganymede","Bulan terbesar"],["Callisto","Kawah terbanyak"],["Titan","Danau metana"],["Enceladus","Semburin es"],["Triton","Muter kebalik"],["Mimas","Kayak Death Star"],["Rhea","Dari es 75%"],["Iapetus","Warnanya belang"],["Hyperion","Kayak spons"],["Miranda","Tebing 20km"],["Charon","Warnanya merah"],["Phobos","Bakal nabrak Mars"],["Deimos","Artinya ketakutan"],["Ceres","Planet kerdil"],["Eris","Bikin Pluto turun pangkat"],["Haumea","Bentuknya telur"],["Makemake","Planet kerdil merah"],["Sedna","Jauh banget"]];
-const GALAKSI=[["Bima Sakti","Galaksi kita"],["Andromeda","Akan tabrakan"],["Triangulum","Spiral kecil"],["Whirlpool","Pusaran"],["Sombrero","Kayak topi"],["Pinwheel","Kincir"],["Tadpole","Ekor panjang"],["Antennae","Lagi tabrakan"],["Cartwheel","Roda"],["Cigar","Cerutu"],["Black Eye","Mata hitam"],["Sunflower","Bunga"],["Starburst","Banyak bintang baru"],["Elliptical","Elips"],["Irregular","Ga beraturan"],["Magellan Besar","Satelit Bima Sakti"],["Magellan Kecil","Satelit Bima Sakti"],["Draco","Kerdil"],["Sculptor","Kerdil"],["Fornax","Kerdil"],["Leo I","Kerdil"],["Leo II","Kerdil"],["Ursa Minor","Kerdil"],["Carina","Kerdil"],["Sextans","Kerdil"],["Phoenix","Kerdil"],["Tucana","Kerdil"],["Cetus","Kerdil"],["Aquarius","Kerdil"],["Sagittarius","Dimakan Bima Sakti"]];
-const KOMET=[["Halley","76 tahun sekali"],["Hale-Bopp","60 km"],["Encke","3,3 tahun"],["West","Terang 1976"],["Hyakutake","Dekat Bumi 1996"],["McNaught","Paling terang"],["Lovejoy","Selamat dari Matahari"],["Borisov","Dari luar tata surya"],["Churyumov","Diteliti Rosetta"],["Tempel-Tuttle","Hujan Leonid"],["Swift-Tuttle","Hujan Perseid"],["Wirtanen","Dekat Bumi 2018"],["NEOWISE","Viral 2020"],["Ikeya-Seki","Sangat terang"],["Kohoutek","Ditunggu"],["Shoemaker-Levy","Nabrak Jupiter"],["Siding Spring","Dekat Mars"],["Elst-Pizarro","Komet + asteroid"],["Hartley","Air kayak Bumi"],["Wild","Diteliti Stardust"]];
-const MISI=[["Apollo 11","Pertama ke Bulan"],["Apollo 13","Selamat dari ledakan"],["Voyager 1","Paling jauh"],["Voyager 2","4 planet"],["Cassini","Ke Saturnus"],["Juno","Ke Jupiter"],["Perseverance","Ke Mars"],["Curiosity","Ke Mars"],["Hubble","Teleskop legendaris"],["James Webb","Teleskop termahal"],["ISS","Stasiun luar angkasa"],["Sputnik","Satelit pertama"],["Vostok 1","Manusia pertama"],["Gemini","Latihan jalan luar angkasa"],["Skylab","Stasiun pertama AS"],["Mir","Stasiun Rusia"],["Artemis","Balik ke Bulan"],["DART","Belokin asteroid"],["Rosetta","Ke komet"],["Parker","Sentuh Matahari"]];
-const ILMU=["Galileo","Bulan Jupiter","Newton","Gravitasi","Einstein","Relativitas","Hubble","Galaksi mengembang","Hawking","Lubang hitam","Copernicus","Matahari pusat","Kepler","Orbit planet","Sagan","Cosmos","Tyson","Astrofisika","Armstrong","Pertama ke Bulan","Tereshkova","Wanita pertama","Gagarin","Manusia pertama","Leavitt","Jarak bintang","Rubin","Materi gelap","Jansky","Radio astronomi","Bell","Pulsar","Penzias","Big Bang","Musk","SpaceX","Turing","Bapak Komputer","Pasteur","Vaksin"];
-let semua=[...FAKTA.map(x=>"FAKTA: "+x),...PLANET.map(x=>"PLANET: "+x[0]+" - "+x[1]),...GALAKSI.map(x=>"GALAKSI: "+x[0]+" - "+x[1]),...KOMET.map(x=>"KOMET: "+x[0]+" - "+x[1]),...MISI.map(x=>"MISI: "+x[0]+" - "+x[1]),...ILMU.map((x,i)=>i%2==0?"ILMUWAN: "+x+" - "+ILMU[i+1]:"").filter(Boolean)];
-function acakFakta(){document.getElementById('fakta').innerText=FAKTA[Math.floor(Math.random()*FAKTA.length)]}
-function lihatSemua(){document.getElementById('list205').innerHTML=semua.map((x,i)=>`<div class="item205"><b>${i+1}.</b> ${x}</div>`).join('')+`<div class="item205"><b>TOTAL: ${semua.length} DATA - FULL!</b></div>`}
-let curP,curG,curI;
-function baruP(){curP=PLANET[Math.floor(Math.random()*PLANET.length)];document.getElementById('tebakP').innerText=curP[1];document.getElementById('hasilP').innerText=""}
-function cekP(){let v=document.getElementById('jawP').value.trim().toLowerCase();document.getElementById('hasilP').innerText=v==curP[0].toLowerCase()?"BENER! 🎉":"Salah, itu "+curP[0]}
-function baruG(){curG=GALAKSI[Math.floor(Math.random()*GALAKSI.length)];document.getElementById('tebakG').innerText=curG[1];document.getElementById('hasilG').innerText=""}
-function cekG(){let v=document.getElementById('jawG').value.trim().toLowerCase();document.getElementById('hasilG').innerText=v==curG[0].toLowerCase()?"BENER! 🎉":"Salah, itu "+curG[0]}
-function baruI(){let idx=Math.floor(Math.random()*18)*2;curI=ILMU[idx];document.getElementById('tebakI').innerText=ILMU[idx+1];document.getElementById('hasilI').innerText=""}
-function cekI(){let v=document.getElementById('jawI').value.trim().toLowerCase();document.getElementById('hasilI').innerText=v==curI.toLowerCase()?"BENER! 🎉":"Salah, itu "+curI}
-let target=Math.floor(Math.random()*10)+1;
-function cekAngka(){let v=document.getElementById('angka').value;document.getElementById('hasilAngka').innerText=v==target?"BENER! 🎉 Angkanya "+target:v<target?"Ke kecilan!":"Ke gedean!"}
-acakFakta();baruP();baruG();baruI();
-let skorBintang=0,timerBintang=null,sisaBintang=30;
-function mulaiBintang(){skorBintang=0;sisaBintang=30;document.getElementById('skorBintang').innerText='0';document.getElementById('hasilBintang').innerText='Tangkap!';clearInterval(timerBintang);timerBintang=setInterval(()=>{sisaBintang--;document.getElementById('timerBintang').innerText='Waktu: '+sisaBintang;if(sisaBintang<=0){clearInterval(timerBintang);document.getElementById('hasilBintang').innerText='Selesai! Skor: '+skorBintang;if(skorBintang>5)simpanSkor('Tangkap Bintang',skorBintang);}},1000);}
-function tangkapBintang(){if(sisaBintang<=0)return;skorBintang++;document.getElementById('skorBintang').innerText=skorBintang;let e=document.getElementById('bintangGame');e.style.position='absolute';e.style.left=Math.random()*80+'%';e.style.top=Math.random()*60+'%';let emojis=['⭐','🌟','💫','☄️','🌍','🪐'];e.innerText=emojis[Math.floor(Math.random()*emojis.length)];}
-let warnaData=[{q:"Planet Merah?",a:["Merah","Biru","Hijau"],b:0},{q:"Planet Biru?",a:["Mars","Bumi","Venus"],b:1},{q:"Planet Kuning?",a:["Venus","Mars","Bumi"],b:0},{q:"Matahari warnanya?",a:["Biru","Kuning","Hijau"],b:1}];let idxWarna=0;
-function baruWarna(){idxWarna=Math.floor(Math.random()*warnaData.length);let t=warnaData[idxWarna];document.getElementById('soalWarna').innerText=t.q;document.getElementById('opsiWarna').innerHTML=t.a.map((j,k)=>`<button class="quiz-btn" onclick="cekWarna(${k})">${j}</button>`).join('');document.getElementById('hasilWarna').innerText='';}
-function cekWarna(k){let t=warnaData[idxWarna];document.getElementById('hasilWarna').innerText=k==t.b?"BENER! 🎉":"Salah! Jawab: "+t.a[t.b];}
-baruWarna();
-let waktuReflek=0,bolehPencet=false,timeoutReflek=null;
-function mulaiReflek(){document.getElementById('hasilReflek').innerText='Tunggu lampu ijo... Jangan pencet dulu!';document.getElementById('lampuReflek').style.background='red';bolehPencet=false;clearTimeout(timeoutReflek);timeoutReflek=setTimeout(()=>{document.getElementById('lampuReflek').style.background='lime';document.getElementById('hasilReflek').innerText='IJO! PENCET SEKARANG!';waktuReflek=Date.now();bolehPencet=true;},Math.random()*3000+1000);}
-function pencetReflek(){if(!bolehPencet){document.getElementById('hasilReflek').innerText='Keccepetan! Tunggu ijo!';return}let beda=Date.now()-waktuReflek;document.getElementById('hasilReflek').innerText='Reflek kamu: '+beda+' ms! '+(beda<300?'CEPET BANGET! ⚡':beda<500?'Lumayan!':'Lambat, latihan lagi!');bolehPencet=false;document.getElementById('lampuReflek').style.background='red';}
-let aMath=0,bMath=0;
-function baruMath(){aMath=Math.floor(Math.random()*10)+1;bMath=Math.floor(Math.random()*10)+1;document.getElementById('soalMath').innerText=aMath+' + '+bMath+' = ? (Kalo astronot bawa '+aMath+' bintang + '+bMath+' bintang)';document.getElementById('hasilMath').innerText='';}
-function cekMath(){let v=parseInt(document.getElementById('jawMath').value);document.getElementById('hasilMath').innerText=v==aMath+bMath?"BENER! 🎉":"Salah! Jawab: "+(aMath+bMath);}
-baruMath();
-let quizAstro=[
-{q:"Planet paling besar?",a:["Saturnus","Jupiter","Neptunus","Bumi"],b:1,pen:"Jupiter 1300x Bumi!"},
-{q:"Planet cincin paling gede?",a:["Jupiter","Saturnus","Uranus","Mars"],b:1,pen:"Saturnus!"},
-{q:"Galaksi kita?",a:["Andromeda","Bima Sakti","Triangulum","Sombrero"],b:1,pen:"Bima Sakti!"},
-{q:"Bintang terdekat selain Matahari?",a:["Sirius","Proxima Centauri","Betelgeuse","Polaris"],b:1,pen:"Proxima 4,2 thn cahaya."},
-{q:"Planet Merah?",a:["Venus","Mars","Jupiter","Merkurius"],b:1,pen:"Mars!"},
-{q:"Cahaya Matahari sampe Bumi?",a:["1 detik","8 menit","1 jam","1 hari"],b:1,pen:"8 menit 20 detik!"},
-{q:"Planet bisa ngapung?",a:["Jupiter","Saturnus","Neptunus","Uranus"],b:1,pen:"Saturnus!"},
-{q:"Masuk Black Hole jadi?",a:["Jadi spageti","Jadi beku","Keluar galaksi","Ga kenapa2"],b:0,pen:"Jadi spageti!"},
-{q:"Bulan punya lautan bawah es?",a:["Titan","Europa","Io","Ganymede"],b:1,pen:"Europa!"},
-{q:"Berapa planet?",a:["7","8","9","12"],b:1,pen:"8!"},
-{q:"Umur Matahari?",a:["1 miliar","4,6 miliar","10 miliar","100 juta"],b:1,pen:"4,6 miliar!"},
-{q:"Planet hujan berlian?",a:["Venus","Neptunus","Mars","Merkurius"],b:1,pen:"Neptunus!"},
-{q:"Kenapa langit biru?",a:["Laut biru","Cahaya biru dihamburin udara","Matahari biru","Bumi biru"],b:1,pen:"Rayleigh Scattering!"},
-{q:"Kenapa luar angkasa ga ada suara?",a:["Ga ada yang ngomong","Ga ada udara","Telinga rusak","Jauh"],b:1,pen:"Suara butuh udara!"},
-{q:"Planet paling panas?",a:["Merkurius","Venus","Mars","Jupiter"],b:1,pen:"Venus 465°C!"},
-{q:"1 hari Venus lebih lama dari 1 tahun?",a:["Bener","Salah","Sama","Ga tau"],b:0,pen:"BENER!"},
-{q:"Supernova itu?",a:["Bintang lahir","Bintang meledak","Planet baru","Komet"],b:1,pen:"Bintang meledak!"},
-{q:"Apollo 11 ke Bulan?",a:["3 jam","3 hari","3 minggu","3 bulan"],b:1,pen:"3 hari!"},
-{q:"Teleskop 2021?",a:["Hubble","James Webb","Kepler","Spitzer"],b:1,pen:"James Webb!"},
-{q:"Planet muter tiduran?",a:["Uranus","Neptunus","Mars","Saturnus"],b:0,pen:"Uranus!"},
-{q:"AI itu apa?",a:["Kecerdasan Buatan","Robot Jahat","Komputer Rusak","Internet"],b:0,pen:"AI = Kecerdasan Buatan!"},
-{q:"Roket SpaceX namanya?",a:["Starship","Apollo","Voyager","Hubble"],b:0,pen:"Starship!"},
-{q:"Satelit internet Elon Musk?",a:["Starlink","Hubble","ISS","GPS"],b:0,pen:"Starlink!"},
-{q:"Komputer Kuantum lebih cepet berapa?",a:["2x","100 juta x","10x","Sama"],b:1,pen:"100 juta x!"},
-{q:"CRISPR buat apa?",a:["Edit Gen","Masak","Main Game","Tidur"],b:0,pen:"Edit Gen!"},
-{q:"Siapa bikin SpaceX?",a:["Elon Musk","Bill Gates","Mark Zuckerberg","Jeff Bezos"],b:0,pen:"Elon Musk!"},
-{q:"Bapak Komputer?",a:["Alan Turing","Einstein","Newton","Edison"],b:0,pen:"Alan Turing!"},
-{q:"Vaksin mRNA dari?",a:["Covid","Flu","TBC","Malaria"],b:0,pen:"Covid!"},
-{q:"Indonesia di Ring of Fire artinya?",a:["Banyak Gunung Api","Banyak Salju","Banyak Gurun","Banyak Es"],b:0,pen:"Banyak Gunung Api!"},
-{q:"Panel Surya dari?",a:["Matahari","Bulan","Bintang","Api"],b:0,pen:"Matahari!"}
-];
-let skorQ=0,jawabQ={},totalMain=parseInt(localStorage.getItem('totalMain')||'0');document.getElementById('totalMain').innerText=totalMain;
-let lq=document.getElementById('listQuiz');
-quizAstro.forEach((t,i)=>{let div=document.createElement('div');div.className='card';div.innerHTML=`<h3>${i+1}. ${t.q}</h3><div>${t.a.map((j,k)=>`<button class="quiz-btn" onclick="cekQuiz(${i},${k})">${j}</button>`).join('')}</div><p id="hQ${i}" style="margin-top:8px;color:#cbd5e1"></p>`;lq.appendChild(div);});
-function cekQuiz(i,k){if(jawabQ[i])return;jawabQ[i]=true;let t=quizAstro[i];if(k===t.b){skorQ++;document.getElementById('hQ'+i).innerText="✅ BENAR! "+t.pen;}else{document.getElementById('hQ'+i).innerText="❌ Salah! "+t.a[t.b]+" - "+t.pen;}document.getElementById('skorQuiz').innerText=skorQ+" / 30";let jawabSemua=Object.keys(jawabQ).length;if(jawabSemua===30){totalMain++;localStorage.setItem('totalMain',totalMain);document.getElementById('totalMain').innerText=totalMain;simpanSkor('Quiz 30',skorQ);document.getElementById('hasilQuiz').innerText=skorQ>=25?"🏆 GILA! "+skorQ+"/30! JENIUS!":"Skor "+skorQ+"/30 masuk Leaderboard!";}}
-let tekaAstro=[
-{q:"Menyala siang, ga keliatan malem?",a:["Bulan","Matahari","Bintang","Lampu"],b:1,pen:"Matahari!"},
-{q:"Punya cincin tapi ga nikah?",a:["Jupiter","Saturnus","Mars","Venus"],b:1,pen:"Saturnus!"},
-{q:"Merah, dingin, gunung tertinggi?",a:["Mars","Venus","Merkurius","Bumi"],b:0,pen:"Mars!"},
-{q:"Pernah jadi planet, dikucilin?",a:["Pluto","Ceres","Eris","Bulan"],b:0,pen:"Pluto!"},
-{q:"Selalu ngikutin Bumi?",a:["Bulan","Matahari","Satelit","Bayangan"],b:0,pen:"Bulan!"},
-{q:"Emas dari ledakan bintang?",a:["Supernova","Black Hole","Komet","Asteroid"],b:0,pen:"Supernova!"},
-{q:"Paling terang malem setelah Bulan?",a:["Venus","Mars","Sirius","Jupiter"],b:0,pen:"Venus!"},
-{q:"Lubang hitam nyedot cahaya?",a:["Black Hole","Lubang Cacing","Nebula","Galaksi"],b:0,pen:"Black Hole!"},
-{q:"Jatuh dari langit, bikin permohonan?",a:["Bintang Jatuh","Komet","Satelit","Hujan Es"],b:0,pen:"Meteor!"},
-{q:"Rumah 200 miliar bintang?",a:["Bima Sakti","Nebula","Tata Surya","Alam Semesta"],b:0,pen:"Bima Sakti!"}
-];
-let skorA=0,jawabA={};let la=document.getElementById('listTekaAstro');
-tekaAstro.forEach((t,i)=>{let div=document.createElement('div');div.className='card';div.innerHTML=`<h3>${i+1}. ${t.q}</h3><div>${t.a.map((j,k)=>`<button class="quiz-btn" onclick="cekAstro(${i},${k})">${j}</button>`).join('')}</div><p id="hA${i}" style="margin-top:8px"></p>`;la.appendChild(div);});
-function cekAstro(i,k){if(jawabA[i])return;jawabA[i]=true;let t=tekaAstro[i];if(k===t.b){skorA++;document.getElementById('hA'+i).innerText="✅ BENAR! "+t.pen;}else{document.getElementById('hA'+i).innerText="❌ Salah! "+t.a[t.b];}document.getElementById('skorAstro').innerText=skorA+" / 10";if(Object.keys(jawabA).length===10)simpanSkor('Teka Astro',skorA);}
-let tekaUmum=[
-{q:"Selalu naik ga pernah turun?",a:["Umur","Harga","Balon","Semua Benar"],b:3,pen:"Semua naik!"},
-{q:"Banyak kunci ga bisa buka pintu?",a:["Piano","Gembok","Dompet","Kunci"],b:0,pen:"Piano!"},
-{q:"Makin diambil makin besar?",a:["Lubang","Uang","Hutang","Piring"],b:0,pen:"Lubang!"},
-{q:"Nyalip posisi 2 jadi?",a:["Ke-1","Ke-2","Ke-3","Tetap"],b:1,pen:"Posisi 2!"},
-{q:"10 ikan, 2 tenggelam, 4 pergi, 3 mati. Sisa?",a:["1","10","3","5"],b:1,pen:"Tetep 10!"},
-{q:"Ayah Budi 5 anak: A,B,C,D. Anak ke-5?",a:["E","Budi","F","Ga tau"],b:1,pen:"Budi!"},
-{q:"Bisa dipegang ga bisa disentuh?",a:["Janji","Air","Api","Bayangan"],b:0,pen:"Janji!"},
-{q:"Bulan apa punya 28 hari?",a:["Februari","Semua Bulan","Januari","Ga ada"],b:1,pen:"Semua bulan!"},
-{q:"Ruangan gelap, korek, lilin, lampu, kayu. Nyalain apa dulu?",a:["Lilin","Kayu","Korek Api","Lampu"],b:2,pen:"Korek api!"},
-{q:"Lebih berat 1kg besi atau 1kg kapas?",a:["Besi","Kapas","Sama Berat","Tergantung"],b:2,pen:"Sama!"}
-];
-let skorU=0,jawabU={};let lu=document.getElementById('listTeka');
-tekaUmum.forEach((t,i)=>{let div=document.createElement('div');div.className='card';div.innerHTML=`<h3>${i+1}. ${t.q}</h3><div>${t.a.map((j,k)=>`<button class="quiz-btn" onclick="cekUmum(${i},${k})">${j}</button>`).join('')}</div><p id="hU${i}" style="margin-top:8px"></p>`;lu.appendChild(div);});
-function cekUmum(i,k){if(jawabU[i])return;jawabU[i]=true;let t=tekaUmum[i];if(k===t.b){skorU++;document.getElementById('hU'+i).innerText="✅ BENAR! "+t.pen;}else{document.getElementById('hU'+i).innerText="❌ Salah! "+t.a[t.b];}document.getElementById('skor').innerText=skorU+" / 10";}
-let memIcons=['🌍','🪐','☀️','🌕','🔴','🔵'];let memDeck=[],memFirst=null,memLock=false,memPasang=0,memKlik=0;
-function resetMem(){memDeck=[...memIcons,...memIcons].sort(()=>Math.random()-0.5);memFirst=null;memLock=false;memPasang=0;memKlik=0;document.getElementById('pasangan').innerText='0 / 6';document.getElementById('klikGame').innerText='0';document.getElementById('hasilMem').innerText='';let g=document.getElementById('memGrid');g.innerHTML='';memDeck.forEach(icon=>{let d=document.createElement('div');d.className='mem';d.textContent='❓';d.onclick=function(){if(memLock||d.classList.contains('open'))return;memKlik++;document.getElementById('klikGame').innerText=memKlik;d.classList.add('open');d.textContent=icon;if(!memFirst){memFirst=d;}else{if(memFirst.textContent===d.textContent){memFirst.classList.add('done');d.classList.add('done');memFirst=null;memPasang++;document.getElementById('pasangan').innerText=memPasang+' / 6';if(memPasang===6){document.getElementById('hasilMem').innerText='🏆 MENANG! '+memKlik+' klik!';simpanSkor('Memory',Math.max(0,100-memKlik));}}else{memLock=true;let a=memFirst;setTimeout(()=>{a.classList.remove('open');a.textContent='❓';d.classList.remove('open');d.textContent='❓';memFirst=null;memLock=false;},600);}}};g.appendChild(d);});}
-resetMem();
-let soalCepetList=[{q:"Planet paling besar?",a:["Jupiter","Mars","Bumi"],b:0},{q:"Planet Merah?",a:["Venus","Mars","Saturnus"],b:1},{q:"Galaksi kita?",a:["Andromeda","Bima Sakti","Sombrero"],b:1},{q:"Planet cincin?",a:["Saturnus","Mars","Venus"],b:0},{q:"Bintang terdekat?",a:["Sirius","Proxima","Polaris"],b:1},{q:"Planet paling panas?",a:["Merkurius","Venus","Mars"],b:1}];
-let idxCepet=0,skorCepet=0,timerCepet=null,sisaWaktu=10;
-function mulaiCepet(){skorCepet=0;idxCepet=0;sisaWaktu=10;document.getElementById('skorCepet').innerText='0';document.getElementById('hasilCepet').innerText='';tampilCepet();clearInterval(timerCepet);timerCepet=setInterval(()=>{sisaWaktu--;document.getElementById('waktuCepet').innerText=sisaWaktu;if(sisaWaktu<=0){clearInterval(timerCepet);document.getElementById('soalCepet').innerText='⏰ HABIS!';document.getElementById('jawabanCepet').innerHTML='';document.getElementById('hasilCepet').innerText='Skor: '+skorCepet;}},1000);}
-function tampilCepet(){if(idxCepet>=soalCepetList.length){clearInterval(timerCepet);document.getElementById('soalCepet').innerText='🏆 SELESAI!';document.getElementById('jawabanCepet').innerHTML='';document.getElementById('hasilCepet').innerText='Skor: '+skorCepet+' / 6!';return;}let t=soalCepetList[idxCepet];document.getElementById('soalCepet').innerText=(idxCepet+1)+'. '+t.q;document.getElementById('jawabanCepet').innerHTML=t.a.map((j,k)=>`<button class="quiz-btn" onclick="jawabCepet(${k})">${j}</button>`).join('');}
-function jawabCepet(k){let t=soalCepetList[idxCepet];if(k===t.b){skorCepet++;document.getElementById('skorCepet').innerText=skorCepet;}idxCepet++;tampilCepet();}
-</script><!-- BOT UNLIMITED - WIKIPEDIA -->
 <div class="card">
 <h2>🤖 BOT AstroVerse UNLIMITED!</h2>
-<p>Tanya APA AJA! Contoh: astronomi,sejarah,ilmuwan,sains dll</p>
-<div id="chatBot" style="background:#0f172a;height:250px;overflow-y:auto;padding:10px;border-radius:10px;text-align:left"></div>
-<input id="inputBot" placeholder="Ketik disini... apa aja boleh!" style="width:75%;padding:10px;border-radius:10px;border:none;margin-top:10px">
-<button onclick="kirimBot()" style="padding:10px 15px;border-radius:10px;background:#facc15;border:none;font-weight:bold">Kirim</button>
+<p>Tanya apa aja: dinosaurus, ronaldo, soekarno, mars!</p>
+<div id="chatBot" style="background:#0f172a;height:200px;overflow-y:auto;padding:10px;border-radius:10px;text-align:left"></div>
+<br><input id="inputBot" placeholder="Ketik disini...">
+<button onclick="kirimBot()" class="btn">Kirim</button>
 </div>
 <script>
+let skor=0;
+function pindah(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');window.scrollTo(0,0);
+}
+let gSoal=[{q:"1. Planet paling merah?",a:"Mars"},{q:"2. Planet terbesar?",a:"Jupiter"},{q:"3. Planet bercincin?",a:"Saturnus"}];
+let gIdx=0;
+function cekGame(j){
+if(j===gSoal[gIdx].a){skor+=10;document.getElementById('skor').innerText=skor;document.getElementById('hasilGame').innerHTML="BENAR! 🎉 +10 Skor!";}
+else{document.getElementById('hasilGame').innerHTML="SALAH! Coba lagi!";}
+}
+function nextGame(){gIdx=(gIdx+1)%gSoal.length;document.getElementById('soalGame').innerHTML=gSoal[gIdx].q;document.getElementById('hasilGame').innerHTML="";}
+let qSoal=[{q:"1. Presiden pertama Indonesia?",a:"Soekarno"},{q:"2. Rumus Einstein?",a:"E=mc²"},{q:"3. Planet terdekat Matahari?",a:"Merkurius"}];
+let qIdx=0;
+function cekQuiz(j){
+if(j===qSoal[qIdx].a){skor+=10;document.getElementById('skor').innerText=skor;document.getElementById('hasilQuiz').innerHTML="BENAR! 🎉 +10 Skor!";}
+else{document.getElementById('hasilQuiz').innerHTML="SALAH! Coba lagi!";}
+}
+function nextQuiz(){qIdx=(qIdx+1)%qSoal.length;document.getElementById('soalQuiz').innerHTML=qSoal[qIdx].q;document.getElementById('hasilQuiz').innerHTML="";updateQuizBtn();}
+function updateQuizBtn(){let b=document.querySelectorAll('#quiz .btn');if(qIdx===1){b[0].innerText="E=mc²";b[1].innerText="F=ma";b[2].innerText="H2O";b[0].setAttribute('onclick',"cekQuiz('E=mc²')");b[1].setAttribute('onclick',"cekQuiz('F=ma')");b[2].setAttribute('onclick',"cekQuiz('H2O')");}if(qIdx===2){b[0].innerText="Merkurius";b[1].innerText="Venus";b[2].innerText="Mars";b[0].setAttribute('onclick',"cekQuiz('Merkurius')");b[1].setAttribute('onclick',"cekQuiz('Venus')");b[2].setAttribute('onclick',"cekQuiz('Mars')");}if(qIdx===0){b[0].innerText="Soekarno";b[1].innerText="Jokowi";b[2].innerText="Habibie";b[0].setAttribute('onclick',"cekQuiz('Soekarno')");b[1].setAttribute('onclick',"cekQuiz('Jokowi')");b[2].setAttribute('onclick',"cekQuiz('Habibie')");}}
 async function kirimBot(){
-let inp=document.getElementById('inputBot');
-let asli=inp.value.trim(); if(!asli) return;
-let t=asli.toLowerCase();
+let inp=document.getElementById('inputBot');let asli=inp.value.trim();if(!asli)return;
 let chat=document.getElementById('chatBot');
-chat.innerHTML+=`<p><b>Kamu:</b> ${asli}</p>`;
-chat.innerHTML+=`<p><b>🤖 BOT:</b> Lagi nyari... ⏳</p>`;
+chat.innerHTML+=`<p><b>Kamu:</b> ${asli}</p><p><b>🤖 BOT:</b> Lagi nyari... ⏳</p>`;chat.scrollTop=chat.scrollHeight;inp.value='';
+try{let res=await fetch(`https://id.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(asli)}`);let data=await res.json();
+let j=data.extract?data.extract.substring(0,450)+"...":"Ga ketemu! Coba kata lain!";
+chat.innerHTML=chat.innerHTML.replace("Lagi nyari... ⏳",j);}catch(e){chat.innerHTML=chat.innerHTML.replace("Lagi nyari... ⏳","Internet lemot, coba lagi!");}
 chat.scrollTop=chat.scrollHeight;
-inp.value='';
-
-// 1. Jawaban cepet buat yang sering ditanya
-let j="";
-if(t.includes('halo')||t.includes('hai')||t.includes('hi')) j="Halo! Gw BOT AstroVerse UNLIMITED! Tanya apa aja, gw cariin di Wikipedia!";
-if(t.includes('siapa kamu')||t.includes('nama kamu')) j="Gw BOT AstroVerse! Bot buatan Nanz! Sekarang gw bisa jawab apa aja yang lu mau tapi jagan aneh aneh;
-if(t.includes('mars')) j="Mars = Planet Merah! Gunung tertinggi Olympus Mons 21km, 2x Everest!";
-if(t.includes('einstein')) j="Albert Einstein (1879-1955) Teori Relativitas E=mc²! Paling jenius abad 20!";
-
-if(j){
-chat.innerHTML=chat.innerHTML.replace(`<p><b>🤖 BOT:</b> Lagi nyari... ⏳</p>`, `<p><b>🤖 BOT:</b> ${j}</p>`);
-return;
 }
-
-// 2. Kalo ga ada di jawab cepet, berarti sinyal ngelag
-try{
-let cari = encodeURIComponent(asli);
-let res = await fetch(`https://id.wikipedia.org/api/rest_v1/page/summary/${cari}`);
-let data = await res.json();
-if(data.extract){
-j = data.extract.substring(0,500) + "... <br><a href='"+data.content_urls.desktop.page+"' target='_blank' style='color:#facc15'>Baca lengkap di Wikipedia ➡️</a>";
-}else{
-j = "Waduh, ga ketemu tuh! Coba ketik kata lain
-}
-}catch(e){ j = "Internet lu lagi lemot / error! Coba lagi!"; }
-chat.innerHTML=chat.innerHTML.replace(`<p><b>🤖 BOT:</b> Lagi nyari... ⏳</p>`, `<p><b>🤖 BOT:</b> ${j}</p>`);
-chat.scrollTop=chat.scrollHeight;}
-</script></body></html>  
+document.getElementById('inputBot').addEventListener('keydown',e=>{if(e.key==='Enter')kirimBot()});
+</script>
+</body>
+</html>
