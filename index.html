@@ -335,4 +335,46 @@ let idxCepet=0,skorCepet=0,timerCepet=null,sisaWaktu=10;
 function mulaiCepet(){skorCepet=0;idxCepet=0;sisaWaktu=10;document.getElementById('skorCepet').innerText='0';document.getElementById('hasilCepet').innerText='';tampilCepet();clearInterval(timerCepet);timerCepet=setInterval(()=>{sisaWaktu--;document.getElementById('waktuCepet').innerText=sisaWaktu;if(sisaWaktu<=0){clearInterval(timerCepet);document.getElementById('soalCepet').innerText='⏰ HABIS!';document.getElementById('jawabanCepet').innerHTML='';document.getElementById('hasilCepet').innerText='Skor: '+skorCepet;}},1000);}
 function tampilCepet(){if(idxCepet>=soalCepetList.length){clearInterval(timerCepet);document.getElementById('soalCepet').innerText='🏆 SELESAI!';document.getElementById('jawabanCepet').innerHTML='';document.getElementById('hasilCepet').innerText='Skor: '+skorCepet+' / 6!';return;}let t=soalCepetList[idxCepet];document.getElementById('soalCepet').innerText=(idxCepet+1)+'. '+t.q;document.getElementById('jawabanCepet').innerHTML=t.a.map((j,k)=>`<button class="quiz-btn" onclick="jawabCepet(${k})">${j}</button>`).join('');}
 function jawabCepet(k){let t=soalCepetList[idxCepet];if(k===t.b){skorCepet++;document.getElementById('skorCepet').innerText=skorCepet;}idxCepet++;tampilCepet();}
+<!-- BOT UNLIMITED - WIKIPEDIA -->
+<div class="card">
+<h2>🤖 BOT AstroVerse UNLIMITED!</h2>
+<p>Tanya APA AJA! Contoh: dinosaurus, prabowo, ronaldo, mie ayam, candi prambanan, dll</p>
+<div id="chatBot" style="background:#0f172a;height:250px;overflow-y:auto;padding:10px;border-radius:10px;text-align:left"></div>
+<input id="inputBot" placeholder="Ketik disini... apa aja boleh!" style="width:75%;padding:10px;border-radius:10px;border:none;margin-top:10px">
+<button onclick="kirimBot()" style="padding:10px 15px;border-radius:10px;background:#facc15;border:none;font-weight:bold">Kirim</button>
+</div>
+<script>
+async function kirimBot(){
+let inp=document.getElementById('inputBot');
+let asli=inp.value.trim(); if(!asli) return;
+let t=asli.toLowerCase();
+let chat=document.getElementById('chatBot');
+chat.innerHTML+=`<p><b>Kamu:</b> ${asli}</p>`;
+chat.innerHTML+=`<p><b>🤖 BOT:</b> Lagi nyari... ⏳</p>`;
+chat.scrollTop=chat.scrollHeight;
+inp.value='';
+
+// 1. Jawaban cepet buat yang sering ditanya
+let j="";
+if(t.includes('halo')||t.includes('hai')||t.includes('hi')) j="Halo! Gw BOT AstroVerse UNLIMITED! Tanya apa aja, gw cariin di Wikipedia!";
+if(t.includes('siapa kamu')||t.includes('nama kamu')) j="Gw BOT AstroVerse! Bot buatan Nandz! Sekarang gw bisa jawab apa aja pake Wikipedia!";
+if(t.includes('mars')) j="Mars = Planet Merah! Gunung tertinggi Olympus Mons 21km, 2x Everest!";
+if(t.includes('einstein')) j="Albert Einstein (1879-1955) Teori Relativitas E=mc²! Paling jenius abad 20!";
+
+if(j){
+chat.innerHTML=chat.innerHTML.replace(`<p><b>🤖 BOT:</b> Lagi nyari... ⏳</p>`, `<p><b>🤖 BOT:</b> ${j}</p>`);
+return;
+}
+
+// 2. Kalo ga ada di jawaban cepet, cari di WIKIPEDIA - UNLIMITED!
+try{
+let cari = encodeURIComponent(asli);
+let res = await fetch(`https://id.wikipedia.org/api/rest_v1/page/summary/${cari}`);
+let data = await res.json();
+if(data.extract){
+j = data.extract.substring(0,500) + "... <br><a href='"+data.content_urls.desktop.page+"' target='_blank' style='color:#facc15'>Baca lengkap di Wikipedia ➡️</a>";
+}else{
+j = "Waduh, di Wikipedia ga ketemu tuh! Coba ketik kata lain, misal: dinosaurus, soekarno, bumi";
+}
+}catch(e){ j = "Internet lu lagi lemot / Wikipedia error
 </script></body></html>  
